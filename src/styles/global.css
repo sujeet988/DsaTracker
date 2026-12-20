@@ -443,3 +443,17 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Outline buttons: Bootstrap's slate "secondary" is too dark on a dark background. */
+[data-bs-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: #e2e8f0;
+  --bs-btn-border-color: #64748b;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #334155;
+  --bs-btn-hover-border-color: #94a3b8;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #334155;
+  --bs-btn-active-border-color: #94a3b8;
+  --bs-btn-disabled-color: #94a3b8;
+  --bs-btn-disabled-border-color: #475569;
+}

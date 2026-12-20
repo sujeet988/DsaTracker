@@ -1,0 +1,33 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { createMemoryRouter, RouterProvider } from "react-router-dom";
+import { Providers } from "@/app/providers";
+import { routes } from "@/app/router";
+
+function openLogin() {
+  const router = createMemoryRouter(routes, { initialEntries: ["/login"] });
+  render(
+    <Providers>
+      <RouterProvider router={router} />
+    </Providers>,
+  );
+}
+
+describe("Login page", () => {
+  it("shows the form and demo accounts", async () => {
+    openLogin();
+    expect(await screen.findByRole("heading", { name: "Log in" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Email")).toBeInTheDocument();
+    expect(screen.getByLabelText("Password")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Continue with Google/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Fill user 1/ })).toBeInTheDocument();
+  });
+
+  it("logs in with a filled demo account and opens the app", async () => {
+    const user = userEvent.setup();
+    openLogin();
+    await user.click(await screen.findByRole("button", { name: /Fill user 1/ }));
+    await user.click(screen.getByRole("button", { name: "Log in" }));
+    expect(await screen.findByText(/Welcome back, User/)).toBeInTheDocument();
+  });
+});
