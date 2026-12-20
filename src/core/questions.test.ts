@@ -1,6 +1,6 @@
-import { filterQuestions, filtersFromParams, filtersToParams, NO_FILTERS } from "./questions";
+import { filterQuestions, filtersFromParams, filtersToParams, groupByPattern, NO_FILTERS } from "./questions";
 import { toProgressMap } from "./stats";
-import type { ItemProgress, QuestionItem } from "@/types";
+import type { ItemProgress, Module, QuestionItem } from "@/types";
 
 const q = (id: string, title: string, moduleId: string, difficulty: QuestionItem["difficulty"]): QuestionItem => ({
   kind: "question", id, title, moduleId, difficulty, link: "https://x.test", order: 1,
@@ -27,5 +27,23 @@ describe("URL params", () => {
   });
   it("ignores an unknown difficulty", () => {
     expect(filtersFromParams(new URLSearchParams("difficulty=Nope")).difficulty).toBe("");
+  });
+});
+
+describe("groupByPattern()", () => {
+  const modules: Module[] = [
+    { id: "m2", courseId: "c", title: "Second", order: 2 },
+    { id: "m1", courseId: "c", title: "First", order: 1 },
+    { id: "m9", courseId: "c", title: "Empty", order: 3 },
+  ];
+  it("groups in roadmap order and skips empty patterns", () => {
+    const groups = groupByPattern(questions, modules);
+    expect(groups.map((g) => g.title)).toEqual(["First", "Second", "Other"]);
+    expect(groups[0].questions.map((x) => x.id)).toEqual(["1"]);
+  });
+  it("puts questions with an unknown pattern under Other", () => {
+    const groups = groupByPattern(questions, modules);
+    expect(groups.at(-1)).toMatchObject({ title: "Other" });
+    expect(groups.at(-1)?.questions.map((x) => x.id)).toEqual(["3"]);
   });
 });

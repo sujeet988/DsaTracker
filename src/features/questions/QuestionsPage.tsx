@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "react-bootstrap";
+import { Button, Form } from "react-bootstrap";
 import { useSearchParams } from "react-router-dom";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { PageHeader } from "@/components/PageHeader";
@@ -8,15 +8,26 @@ import { toast } from "@/components/toast";
 import { useAuth } from "@/core/auth";
 import { can } from "@/core/permissions";
 import { useBulkStatus, useDeleteQuestions, useSaveQuestion, useUpdateProgress } from "@/core/queries";
-import { filtersFromParams, filtersToParams, filterQuestions, type QuestionFilters as Filters } from "@/core/questions";
-import { countSolved } from "@/core/questions";
+import {
+  countSolved,
+  filterQuestions,
+  filtersFromParams,
+  filtersToParams,
+  groupByPattern,
+  NO_FILTERS,
+  type QuestionFilters as Filters,
+} from "@/core/questions";
 import { useLearningData } from "@/core/useLearningData";
 import type { ID, ProgressStatus, QuestionItem } from "@/types";
+import { BulkActionBar } from "./BulkActionBar";
 import { NoteModal } from "./NoteModal";
+import { PatternSection } from "./PatternSection";
 import { QuestionFilters } from "./QuestionFilters";
 import { QuestionFormModal } from "./QuestionFormModal";
-import { QuestionTable } from "./QuestionTable";
+import { QuestionLegend } from "./QuestionLegend";
+import { useSelection } from "./useSelection";
 
+/** Which pop-up is open, if any. */
 type Dialog =
   | { kind: "add" }
   | { kind: "edit"; question: QuestionItem }
@@ -24,9 +35,18 @@ type Dialog =
   | { kind: "delete"; ids: ID[]; label: string }
   | null;
 
+/** Run an async action and show a success or error message. */
+async function withToast(action: Promise<unknown>, successMessage: string) {
+  try {
+    await action;
+    toast.success(successMessage);
+  } catch (error) {
+    toast.error(error);
+  }
+}
+
 export default function QuestionsPage() {
-  const user = useAuth((s) => s.user);
-  const isAdmin = can(user, "question:create");
+  const isAdmin = can(useAuth((s) => s.user), "question:create");
   const [params, setParams] = useSearchParams();
   const filters = filtersFromParams(params);
   const { questions, modules, progressMap, isLoading, error, refetch } = useLearningData();
@@ -36,41 +56,36 @@ export default function QuestionsPage() {
   const saveQuestion = useSaveQuestion();
   const deleteQuestions = useDeleteQuestions();
 
-  const [selected, setSelected] = useState<Set<ID>>(new Set());
+  const selection = useSelection();
   const [dialog, setDialog] = useState<Dialog>(null);
 
   if (isLoading) return <Loading label="Loading questions…" />;
   if (error) return <ErrorState error={error} onRetry={refetch} />;
 
   const visible = filterQuestions(questions, progressMap, filters);
-  // Only act on selected rows that are still visible, so a hidden row is never changed by accident.
-  const selectedIds = visible.filter((q) => selected.has(q.id)).map((q) => q.id);
+  const visibleIds = visible.map((q) => q.id);
+  // Only act on ticked rows that are still shown, so a hidden row is never changed by accident.
+  const selectedIds = visibleIds.filter((id) => selection.selected.has(id));
   const setFilters = (next: Filters) => setParams(filtersToParams(next), { replace: true });
 
-  const toggle = (id: ID) =>
-    setSelected((prev) => {
-      const next = new Set(prev);
-      if (!next.delete(id)) next.add(id);
-      return next;
-    });
+  const saveProgress = (itemId: ID, patch: { status?: ProgressStatus; bookmarked?: boolean; note?: string }) =>
+    updateProgress.mutate({ itemId, patch }, { onError: toast.error });
 
-  async function run<T>(action: Promise<T>, success: string) {
-    try {
-      await action;
-      toast.success(success);
-    } catch (e) {
-      toast.error(e);
-    }
+  async function markSelected(status: ProgressStatus) {
+    const label = status === "solved" ? "solved" : "unsolved";
+    await withToast(bulkStatus.mutateAsync({ ids: selectedIds, status }), `Marked ${selectedIds.length} as ${label}.`);
+    selection.clear();
   }
 
-  const bulkMark = (status: ProgressStatus) =>
-    run(bulkStatus.mutateAsync({ ids: selectedIds, status }), `Marked ${selectedIds.length} as ${status === "solved" ? "solved" : "unsolved"}.`).then(() =>
-      setSelected(new Set()),
-    );
+  async function deleteQuestionsNow(ids: ID[]) {
+    await withToast(deleteQuestions.mutateAsync(ids), ids.length === 1 ? "Question deleted." : `${ids.length} questions deleted.`);
+    selection.clear();
+    setDialog(null);
+  }
 
-  async function confirmDelete(ids: ID[]) {
-    await run(deleteQuestions.mutateAsync(ids), ids.length === 1 ? "Question deleted." : `${ids.length} questions deleted.`);
-    setSelected(new Set());
+  async function submitQuestionForm(input: Parameters<typeof saveQuestion.mutateAsync>[0]["input"]) {
+    const editing = dialog?.kind === "edit" ? dialog.question : undefined;
+    await withToast(saveQuestion.mutateAsync({ id: editing?.id, input }), editing ? "Question updated." : "Question added.");
     setDialog(null);
   }
 
@@ -91,37 +106,56 @@ export default function QuestionsPage() {
       <QuestionFilters filters={filters} modules={modules} onChange={setFilters} />
 
       {selectedIds.length > 0 && (
-        <div className="alert alert-secondary d-flex flex-wrap align-items-center gap-2 py-2" role="region" aria-label="Bulk actions">
-          <strong className="me-2">{selectedIds.length} selected</strong>
-          <Button size="sm" onClick={() => bulkMark("solved")} disabled={bulkStatus.isPending}>Mark solved</Button>
-          <Button size="sm" variant="outline-secondary" onClick={() => bulkMark("todo")} disabled={bulkStatus.isPending}>Mark unsolved</Button>
-          {isAdmin && (
-            <Button size="sm" variant="outline-danger" onClick={() => setDialog({ kind: "delete", ids: selectedIds, label: `${selectedIds.length} questions` })}>
-              Delete
-            </Button>
-          )}
-        </div>
+        <BulkActionBar
+          count={selectedIds.length}
+          isAdmin={isAdmin}
+          busy={bulkStatus.isPending}
+          onMark={markSelected}
+          onDelete={() => setDialog({ kind: "delete", ids: selectedIds, label: `${selectedIds.length} questions` })}
+        />
       )}
 
       {visible.length === 0 ? (
-        <EmptyState icon="search" title="No questions match" action={<Button variant="outline-primary" onClick={() => setFilters({ ...filters, search: "", moduleId: "", difficulty: "", bookmarkedOnly: false })}>Clear filters</Button>}>
+        <EmptyState
+          icon="search"
+          title="No questions match"
+          action={
+            <Button variant="outline-primary" onClick={() => setFilters(NO_FILTERS)}>
+              Clear filters
+            </Button>
+          }
+        >
           Try a different search or filter.
         </EmptyState>
       ) : (
-        <QuestionTable
-          questions={visible}
-          modules={modules}
-          progress={progressMap}
-          selected={selected}
-          isAdmin={isAdmin}
-          onToggleSelect={toggle}
-          onToggleAll={(checked) => setSelected(checked ? new Set(visible.map((q) => q.id)) : new Set())}
-          onStatus={(id, status) => updateProgress.mutate({ itemId: id, patch: { status } }, { onError: toast.error })}
-          onBookmark={(id, bookmarked) => updateProgress.mutate({ itemId: id, patch: { bookmarked } }, { onError: toast.error })}
-          onNote={(question) => setDialog({ kind: "note", question })}
-          onEdit={(question) => setDialog({ kind: "edit", question })}
-          onDelete={(question) => setDialog({ kind: "delete", ids: [question.id], label: `"${question.title}"` })}
-        />
+        <>
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <Form.Check
+              id="select-all-visible"
+              label={`Select all ${visible.length} shown`}
+              checked={selectedIds.length === visible.length}
+              onChange={(e) => selection.setMany(visibleIds, e.target.checked)}
+            />
+            <QuestionLegend />
+          </div>
+
+          {groupByPattern(visible, modules).map((group) => (
+            <PatternSection
+              key={group.module?.id ?? "other"}
+              group={group}
+              progress={progressMap}
+              selected={selection.selected}
+              isAdmin={isAdmin}
+              onSelectMany={selection.setMany}
+              onToggleSelect={selection.toggle}
+              onStatus={(id, status) => saveProgress(id, { status })}
+              onBookmark={(id, bookmarked) => saveProgress(id, { bookmarked })}
+              onNote={(question) => setDialog({ kind: "note", question })}
+              onEdit={(question) => setDialog({ kind: "edit", question })}
+              onDelete={(question) => setDialog({ kind: "delete", ids: [question.id], label: `"${question.title}"` })}
+            />
+          ))}
+        </>
       )}
 
       {(dialog?.kind === "add" || dialog?.kind === "edit") && (
@@ -130,13 +164,7 @@ export default function QuestionsPage() {
           modules={modules}
           saving={saveQuestion.isPending}
           onClose={() => setDialog(null)}
-          onSubmit={async (input) => {
-            await run(
-              saveQuestion.mutateAsync({ id: dialog.kind === "edit" ? dialog.question.id : undefined, input }),
-              dialog.kind === "edit" ? "Question updated." : "Question added.",
-            );
-            setDialog(null);
-          }}
+          onSubmit={submitQuestionForm}
         />
       )}
 
@@ -146,7 +174,7 @@ export default function QuestionsPage() {
           initialNote={progressMap.get(dialog.question.id)?.note ?? ""}
           onClose={() => setDialog(null)}
           onSave={(note) => {
-            updateProgress.mutate({ itemId: dialog.question.id, patch: { note } }, { onError: toast.error });
+            saveProgress(dialog.question.id, { note });
             setDialog(null);
           }}
         />
@@ -157,7 +185,7 @@ export default function QuestionsPage() {
         title="Delete question?"
         busy={deleteQuestions.isPending}
         onCancel={() => setDialog(null)}
-        onConfirm={() => dialog?.kind === "delete" && confirmDelete(dialog.ids)}
+        onConfirm={() => dialog?.kind === "delete" && deleteQuestionsNow(dialog.ids)}
       >
         {dialog?.kind === "delete" && <>This permanently deletes {dialog.label} and everyone&apos;s progress on it.</>}
       </ConfirmDialog>

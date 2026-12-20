@@ -1,4 +1,4 @@
-import type { Difficulty, ID, QuestionItem } from "@/types";
+import type { Difficulty, ID, Module, QuestionItem } from "@/types";
 import { DIFFICULTIES } from "@/types";
 import { isSolved, type ProgressMap } from "./stats";
 
@@ -59,4 +59,26 @@ export function filtersToParams(filters: QuestionFilters): URLSearchParams {
 
 export function countSolved(questions: readonly QuestionItem[], progress: ProgressMap): number {
   return questions.filter((q) => isSolved(progress, q.id)).length;
+}
+
+export interface PatternGroup {
+  /** The pattern (module). Undefined for questions whose pattern no longer exists. */
+  module?: Module;
+  title: string;
+  questions: QuestionItem[];
+}
+
+/** Splits questions into sections, one per pattern, in roadmap order. Empty patterns are left out. */
+export function groupByPattern(questions: readonly QuestionItem[], modules: readonly Module[]): PatternGroup[] {
+  const known = new Set(modules.map((m) => m.id));
+  const groups: PatternGroup[] = [...modules]
+    .sort((a, b) => a.order - b.order)
+    .map((module) => ({
+      module,
+      title: module.title,
+      questions: questions.filter((q) => q.moduleId === module.id),
+    }));
+  const orphans = questions.filter((q) => !known.has(q.moduleId));
+  if (orphans.length) groups.push({ title: "Other", questions: orphans });
+  return groups.filter((g) => g.questions.length > 0);
 }

@@ -16,11 +16,15 @@ async function openQuestionsAs(email: string) {
   await screen.findByRole("heading", { name: "Questions" });
 }
 
+/** Question rows only (each pattern section has its own header row). */
+const questionRows = () => document.querySelectorAll("tbody tr").length;
+
 describe("Questions page (end to end)", () => {
   it("shows all 16 seeded questions", async () => {
     await openQuestionsAs("learner@demo.dev");
     expect(await screen.findByRole("link", { name: /Two Sum/ })).toBeInTheDocument();
-    expect(screen.getAllByRole("row")).toHaveLength(16 + 1); // questions + header row
+    expect(questionRows()).toBe(16);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toContain("Arrays & Hashing");
   });
 
   it("hides admin controls from learners", async () => {
@@ -39,13 +43,13 @@ describe("Questions page (end to end)", () => {
     await user.type(within(dialog).getByLabelText("LeetCode link"), "https://leetcode.com/problems/product-of-array-except-self/");
     await user.click(within(dialog).getByRole("button", { name: "Add question" }));
     expect(await screen.findByRole("link", { name: /Product of Array Except Self/ })).toBeInTheDocument();
-    await waitFor(() => expect(screen.getAllByRole("row")).toHaveLength(17 + 1));
+    await waitFor(() => expect(questionRows()).toBe(17));
   });
 
   it("filters by search text", async () => {
     const user = userEvent.setup();
     await openQuestionsAs("learner@demo.dev");
     await user.type(await screen.findByLabelText("Search"), "islands");
-    await waitFor(() => expect(screen.getAllByRole("row")).toHaveLength(1 + 1));
+    await waitFor(() => expect(questionRows()).toBe(1));
   });
 });

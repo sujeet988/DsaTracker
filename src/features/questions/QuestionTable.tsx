@@ -1,14 +1,10 @@
+import type { ReactNode } from "react";
 import { Form } from "react-bootstrap";
-import type { ID, ItemProgress, Module, ProgressStatus, QuestionItem } from "@/types";
+import type { ID, ItemProgress, ProgressStatus, QuestionItem } from "@/types";
 
 const STATUS_LABELS: Record<ProgressStatus, string> = { todo: "Todo", attempted: "Attempted", solved: "Solved" };
 
-interface Props {
-  questions: QuestionItem[];
-  modules: Module[];
-  progress: Map<ID, ItemProgress>;
-  selected: Set<ID>;
-  isAdmin: boolean;
+export interface QuestionTableActions {
   onToggleSelect(id: ID): void;
   onToggleAll(checked: boolean): void;
   onStatus(id: ID, status: ProgressStatus): void;
@@ -18,13 +14,22 @@ interface Props {
   onDelete(question: QuestionItem): void;
 }
 
+interface Props extends QuestionTableActions {
+  /** Shown above the table, e.g. the pattern name and its progress. */
+  heading?: ReactNode;
+  questions: QuestionItem[];
+  progress: Map<ID, ItemProgress>;
+  selected: Set<ID>;
+  isAdmin: boolean;
+}
+
 /** A table on desktop. On phones the CSS turns each row into a stacked card (see global.css). */
-export function QuestionTable({ questions, modules, progress, selected, isAdmin, ...actions }: Props) {
-  const moduleTitle = new Map(modules.map((m) => [m.id, m.title]));
+export function QuestionTable({ heading, questions, progress, selected, isAdmin, ...actions }: Props) {
   const allSelected = questions.length > 0 && questions.every((q) => selected.has(q.id));
 
   return (
-    <div className="card">
+    <div className="card mb-3 overflow-hidden">
+      {heading}
       <table className="table align-middle mb-0 q-table">
         <thead>
           <tr>
@@ -32,7 +37,6 @@ export function QuestionTable({ questions, modules, progress, selected, isAdmin,
               <Form.Check aria-label="Select all questions" checked={allSelected} onChange={(e) => actions.onToggleAll(e.target.checked)} />
             </th>
             <th scope="col">Question</th>
-            <th scope="col">Pattern</th>
             <th scope="col">Difficulty</th>
             <th scope="col">Status</th>
             <th scope="col" className="text-end">Actions</th>
@@ -43,7 +47,7 @@ export function QuestionTable({ questions, modules, progress, selected, isAdmin,
             const p = progress.get(q.id);
             const status = p?.status ?? "todo";
             return (
-              <tr key={q.id}>
+              <tr key={q.id} data-difficulty={q.difficulty} data-status={status}>
                 <td className="q-select">
                   <span className="check-hit">
                     <Form.Check aria-label={`Select ${q.title}`} checked={selected.has(q.id)} onChange={() => actions.onToggleSelect(q.id)} />
@@ -55,7 +59,6 @@ export function QuestionTable({ questions, modules, progress, selected, isAdmin,
                     <span className="visually-hidden"> (opens in a new tab)</span>
                   </a>
                 </td>
-                <td data-label="Pattern">{moduleTitle.get(q.moduleId) ?? "—"}</td>
                 <td data-label="Difficulty"><span className={`fw-semibold difficulty-${q.difficulty}`}>{q.difficulty}</span></td>
                 <td data-label="Status">
                   <Form.Select
