@@ -1,5 +1,10 @@
-# CD: deploy to Azure Static Web Apps when main changes.
+# CD: deploy to Azure Static Web Apps.
 # Step 1 runs CI (lint, tests, production build). Step 2 deploys that build.
+#
+# Automatic: every push to main deploys to production.
+# By hand, any branch: Actions tab > CD > Run workflow.
+#   "Use workflow from" = the branch to build and deploy.
+#   "Where to deploy"   = production (the live site) or preview (a separate test URL).
 #
 # One-time setup (see deployment/prod-deployment-notes.md):
 #   GitHub repo > Settings > Secrets and variables > Actions > New repository secret
@@ -10,7 +15,13 @@ name: CD
 on:
   push:
     branches: [main]
-  workflow_dispatch: # lets you run it by hand from the Actions tab
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options: [production, preview]
+        default: production
 
 permissions:
   contents: read
@@ -26,7 +37,7 @@ jobs:
   deploy:
     needs: ci
     runs-on: ubuntu-latest
-    environment: production
+    environment: ${{ inputs.target || 'production' }}
     steps:
       - name: Download the build from CI
         uses: actions/download-artifact@v4
@@ -34,7 +45,8 @@ jobs:
           name: dist
           path: dist
 
-      - name: Deploy to Azure Static Web Apps
+      - name: Deploy to production
+        if: ${{ inputs.target != 'preview' }}
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
@@ -42,3 +54,14 @@ jobs:
           app_location: dist # already built, so upload as is
           skip_app_build: true
           skip_api_build: true
+
+      - name: Deploy to preview
+        if: ${{ inputs.target == 'preview' }}
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: dist
+          skip_app_build: true
+          skip_api_build: true
+          deployment_environment: preview # gets its own URL, production stays untouched

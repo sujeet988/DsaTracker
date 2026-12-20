@@ -89,8 +89,8 @@ Two workflow files are in `.github/workflows/`:
 
 | File | Runs when | What it does |
 |---|---|---|
-| `ci.yml` | every pull request (and when `cd.yml` calls it) | `npm ci`, lint, unit tests, production build (`npm run build`), checks `dist/` is complete, uploads `dist` as an artifact |
-| `cd.yml` | every push to `main`, or by hand (Actions tab, **Run workflow**) | runs `ci.yml`, then uploads that exact `dist` to Azure Static Web Apps |
+| `ci.yml` | every push to any branch except `main`, every pull request, by hand on any branch, and when `cd.yml` calls it | `npm ci`, lint, unit tests, production build (`npm run build`), checks `dist/` is complete, uploads `dist` as an artifact |
+| `cd.yml` | every push to `main` (production), or by hand on **any branch** (see below) | runs `ci.yml`, then uploads that exact `dist` to Azure Static Web Apps |
 
 One-time setup:
 
@@ -98,6 +98,12 @@ One-time setup:
 2. In GitHub open the repo, then **Settings, Secrets and variables, Actions, New repository secret**. Name it `AZURE_STATIC_WEB_APPS_API_TOKEN` and paste the token.
 3. Optional: **Settings, Environments, production** lets you require an approval before each deploy.
 4. Push to `main`. Watch **Actions**: CI runs first, then Deploy.
+
+**Build or deploy any branch by hand:**
+1. GitHub, **Actions** tab, pick **CI** (build and test only) or **CD** (build, test and deploy).
+2. Click **Run workflow**. In **Use workflow from**, choose your branch.
+3. For CD also choose **Where to deploy**: `production` replaces the live site with that branch; `preview` publishes it to a separate test URL (shown in the deploy log) and leaves production alone. Prefer `preview` for unfinished work.
+4. If you added required reviewers or a branch rule to the `production` environment, a branch other than `main` will be blocked or wait for approval.
 
 Notes:
 - The build runs on GitHub, where `.env.local` does not exist, so your private email is never baked in.

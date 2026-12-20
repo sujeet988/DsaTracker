@@ -1,10 +1,14 @@
 # CI: check the code and build it in production mode.
-# Runs on every pull request. cd.yml also calls this file when main changes,
-# so the deploy always ships exactly what CI checked.
+# Runs on every push to any branch except main, and on every pull request.
+# On main, cd.yml calls this file instead, so the deploy ships exactly what CI checked.
+# Run it by hand on any branch: Actions tab > CI > Run workflow > pick the branch.
 name: CI
 
 on:
+  push:
+    branches-ignore: [main]
   pull_request:
+  workflow_dispatch:
   workflow_call:
 
 permissions:
