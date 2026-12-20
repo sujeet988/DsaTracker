@@ -60,6 +60,8 @@ The file `public/staticwebapp.config.json` is already in the project. It sends e
 
 ### Steps
 
+This repo builds and deploys with its own GitHub Actions pipeline (`ci.yml` and `cd.yml`, see [section 3.1](#31-the-github-actions-pipeline-ci-and-cd)). So in Azure you only create an empty Static Web App and copy its deployment token. Azure does not need access to your GitHub account.
+
 1. Sign in to https://portal.azure.com. You need an Azure subscription (a free account works).
 2. Search for **Static Web Apps** and click **Create**.
 3. Fill in:
@@ -67,21 +69,14 @@ The file `public/staticwebapp.config.json` is already in the project. It sends e
    - **Name:** for example `algotrail`.
    - **Plan type:** **Free**.
    - **Region:** pick the one closest to your users (for example Central India or East Asia).
-   - **Source:** **GitHub**. Click **Sign in with GitHub** and allow access.
-   - **Organization / Repository / Branch:** `sujeet988` / `DsaTracker` / `main`.
-4. **Build details:**
-   - **Build Presets:** **Custom**
-   - **App location:** `/`
-   - **Api location:** leave empty
-   - **Output location:** `dist`
-5. Click **Review + create**, then **Create**.
-6. Azure adds a workflow file to your repo (`.github/workflows/azure-static-web-apps-....yml`) and a secret in GitHub. This starts the first build.
-7. Watch the build in your repo under the **Actions** tab. It takes about 2 to 3 minutes.
-8. When it is green, open the Static Web App in the portal and click the **URL** shown on the Overview page (it looks like `https://<random-name>.azurestaticapps.net`).
+   - **Deployment source:** **Other** (not GitHub). This stops Azure from adding a second workflow file to your repo.
+4. Click **Review + create**, then **Create**.
+5. Open the new Static Web App, click **Manage deployment token**, and copy the token.
+6. In GitHub, add the token as the secret `AZURE_STATIC_WEB_APPS_API_TOKEN` (see 3.1).
+7. Run the **CD** workflow (push to `main`, or Actions tab, **CD**, **Run workflow**). It takes about 3 minutes.
+8. When it is green, open the **URL** shown on the Static Web App's Overview page (it looks like `https://<random-name>.azurestaticapps.net`).
 
-> **This repo already has its own pipeline** (`.github/workflows/ci.yml` and `cd.yml`, see [section 3.1](#31-the-github-actions-pipeline-ci-and-cd)). In step 3 choose the deployment source **Other** instead of GitHub, or delete the workflow file Azure adds, so two pipelines do not deploy the same site.
->
-> **Important:** if you did let Azure add its workflow file, it commits it to your GitHub repo. Run `git pull` on your computer **before** your next `git push`, or the push will be rejected.
+> **If you chose Source: GitHub instead:** Azure adds its own workflow file and secret to the repo. Delete that file (or `cd.yml`) so two pipelines do not deploy the same site, and run `git pull` before your next `git push`.
 
 ### 3.1 The GitHub Actions pipeline (CI and CD)
 
