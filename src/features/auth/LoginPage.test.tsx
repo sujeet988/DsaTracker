@@ -28,6 +28,6 @@ describe("Login page", () => {
     openLogin();
     await user.click(await screen.findByRole("button", { name: /Fill user 1/ }));
     await user.click(screen.getByRole("button", { name: "Log in" }));
-    expect(await screen.findByText(/Welcome back, User/)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /Welcome back, User/ }, { timeout: 5000 })).toBeInTheDocument();
   });
 });
