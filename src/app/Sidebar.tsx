@@ -96,7 +96,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <div className="px-3 pb-3">
           <div className="rounded-3 p-3" style={{ background: "#1e293b" }}>
             <div className="text-white fw-semibold small mb-1">{marketing.upgradeBanner.title}</div>
-            <div className="small mb-2" style={{ color: "#94a3b8" }}>{marketing.upgradeBanner.text}</div>
+            <div className="small mb-2" style={{ color: "#cbd5e1" }}>{marketing.upgradeBanner.text}</div>
             <Link to="/app/billing" className="btn btn-primary w-100" onClick={onNavigate}>
               <i className="bi bi-stars me-1" aria-hidden="true" /> Upgrade
             </Link>
@@ -109,7 +109,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <Avatar user={user} />
           <span className="flex-grow-1 text-truncate">
             <span className="d-block fw-semibold text-truncate">{user.name}</span>
-            <span className="d-block small text-truncate" style={{ color: "#94a3b8" }}>
+            <span className="d-block small text-truncate" style={{ color: "#cbd5e1" }}>
               {viewer?.plan.name ?? "…"}
               {user.role === "admin" && " · Admin"}
             </span>

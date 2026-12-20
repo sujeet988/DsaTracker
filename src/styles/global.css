@@ -88,7 +88,10 @@ body {
 
 /* ---------- App shell ---------- */
 .sidebar {
-  background: linear-gradient(180deg, #0f172a 0%, #0c2231 55%, #0b3a3f 100%);
+  background:
+    radial-gradient(320px 260px at 100% 0%, rgb(45 212 191 / 0.28), transparent 70%),
+    radial-gradient(300px 300px at 0% 100%, rgb(129 140 248 / 0.3), transparent 70%),
+    linear-gradient(170deg, #1e1b4b 0%, #153a5b 48%, #0b5a5c 100%);
   color: #cbd5e1;
   width: var(--sidebar-width);
 }
@@ -629,4 +632,35 @@ body {
 [data-bs-theme="dark"] .card-fresh .difficulty-Medium,
 [data-bs-theme="dark"] .card-fresh .difficulty-Hard {
   color: inherit;
+}
+
+/* Keep small sidebar text readable on the brighter background (4.5:1 or better) */
+.sidebar-label {
+  color: #c7d2e4;
+}
+.sidebar .nav-link.disabled,
+.sidebar .sidebar-search::placeholder,
+.sidebar .subject-switch .text-white-50 {
+  color: #c7d2e4 !important;
+}
+.sidebar .tree-list {
+  border-left-color: rgb(255 255 255 / 0.22);
+}
+.sidebar .subject-switch,
+.sidebar .sidebar-search {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.2);
+}
+.sidebar .sidebar-search:focus {
+  background: rgb(255 255 255 / 0.16);
+}
+.sidebar .nav-link:hover,
+.sidebar .tree-link:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.sidebar .user-row {
+  background: rgb(8 12 32 / 0.35);
+}
+.sidebar .avatar {
+  box-shadow: 0 0 0 2px #153a5b, 0 0 0 4px #5eead4;
 }
