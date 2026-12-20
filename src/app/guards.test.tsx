@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { useAuth } from "@/core/auth";
-import { RequireAdmin, RequireAuth } from "./guards";
+import { GuestOnly, RequireAdmin, RequireAuth } from "./guards";
 import type { User } from "@/types";
 
 const user = (role: User["role"]): User => ({
@@ -13,6 +13,9 @@ function renderAt(path: string) {
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route path="/login" element={<p>Login page</p>} />
+        <Route element={<GuestOnly />}>
+          <Route path="/home" element={<p>Public home</p>} />
+        </Route>
         <Route element={<RequireAuth />}>
           <Route path="/app" element={<p>Private page</p>} />
           <Route element={<RequireAdmin />}>
@@ -29,6 +32,16 @@ describe("route guards", () => {
     useAuth.setState({ user: null, status: "ready" });
     renderAt("/app");
     expect(screen.getByText("Login page")).toBeInTheDocument();
+  });
+  it("shows the public home page to guests", () => {
+    useAuth.setState({ user: null, status: "ready" });
+    renderAt("/home");
+    expect(screen.getByText("Public home")).toBeInTheDocument();
+  });
+  it("keeps logged-in users off the public home page", () => {
+    useAuth.setState({ user: user("learner"), status: "ready" });
+    renderAt("/home");
+    expect(screen.queryByText("Public home")).not.toBeInTheDocument();
   });
   it("lets a learner into private pages", () => {
     useAuth.setState({ user: user("learner"), status: "ready" });

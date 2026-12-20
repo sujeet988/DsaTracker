@@ -18,11 +18,12 @@ export const routes: RouteObject[] = [
   {
     element: <PublicLayout />,
     children: [
-      { path: "/", element: page(() => import("@/features/public/HomePage")) },
       { path: "/courses", element: page(() => import("@/features/public/PublicCoursesPage")) },
       {
+        // Logged-in users stay in the app. They see these pages again only after logging out.
         element: <GuestOnly />,
         children: [
+          { path: "/", element: page(() => import("@/features/public/HomePage")) },
           { path: "/login", element: page(() => import("@/features/auth/LoginPage")) },
           { path: "/signup", element: page(() => import("@/features/auth/SignupPage")) },
         ],

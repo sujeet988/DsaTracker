@@ -13,6 +13,7 @@ export const marketing = {
     { title: "Check yourself", text: "Take a quiz to lock in what you learned." },
   ],
   finalCta: { title: "Ready to start?", text: "Create a free account and solve your first question today." },
+  sidebar: { title: "Your Dashboard", searchPlaceholder: "Search questions", courseTreeTitle: "DSA Course" },
   upgradeBanner: { title: "Unlock every course", text: "System Design, all quizzes and more." },
   paymentsDisabled: "Payments are not enabled in this demo. An admin can grant a plan from the Admin page.",
   customPlanNote: "Lifetime and custom plans are granted by admins.",

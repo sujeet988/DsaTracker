@@ -7,6 +7,9 @@ import { NAV_ITEMS } from "@/config/navigation";
 import { useAuth } from "@/core/auth";
 import { useUi } from "@/core/ui";
 import { SidebarContent } from "./Sidebar";
+import { TopbarStats } from "./TopbarStats";
+import { UserMenu } from "./UserMenu";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const BOTTOM_TABS = NAV_ITEMS.filter((item) => item.bottomTab);
 
@@ -46,11 +49,19 @@ export function AppLayout() {
         </Offcanvas.Body>
       </Offcanvas>
 
-      <main id="main" className="app-main" tabIndex={-1}>
-        <div className="container-fluid px-3 px-lg-4 py-4" style={{ maxWidth: 1200 }}>
-          <Outlet />
-        </div>
-      </main>
+      <div className="app-main">
+        {/* Desktop top bar: your stats and account at the top right */}
+        <header className="topbar-desktop d-none d-md-flex align-items-center justify-content-end gap-2 px-4">
+          <TopbarStats />
+          <ThemeToggle />
+          <UserMenu />
+        </header>
+        <main id="main" tabIndex={-1}>
+          <div className="container-fluid px-3 px-lg-4 py-4" style={{ maxWidth: 1200 }}>
+            <Outlet />
+          </div>
+        </main>
+      </div>
 
       {/* Mobile bottom tabs */}
       <nav className="bottom-tabs d-flex d-md-none" aria-label="Quick navigation">
