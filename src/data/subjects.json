@@ -1,0 +1,6 @@
+[
+  { "id": "sub-dsa", "name": "DSA", "slug": "dsa", "status": "active" },
+  { "id": "sub-sd", "name": "System Design", "slug": "system-design", "status": "soon" },
+  { "id": "sub-sql", "name": "SQL", "slug": "sql", "status": "soon" },
+  { "id": "sub-ai", "name": "AI", "slug": "ai", "status": "soon" }
+]

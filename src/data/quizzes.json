@@ -1,0 +1,74 @@
+[
+  {
+    "id": "quiz-dsa-basics", "subjectId": "sub-dsa", "title": "DSA basics",
+    "description": "Complexity, hashing and the core data structures.",
+    "questions": [
+      {
+        "id": "qq-hash-lookup", "prompt": "What is the average time complexity of looking up a key in a hash map?",
+        "allowMultiple": false,
+        "options": [
+          { "id": "a", "text": "O(1)" }, { "id": "b", "text": "O(log n)" },
+          { "id": "c", "text": "O(n)" }, { "id": "d", "text": "O(n log n)" }
+        ],
+        "correctOptionIds": ["a"],
+        "explanation": "Hashing sends a key straight to its bucket, so lookups are O(1) on average (O(n) in the worst case with many collisions)."
+      },
+      {
+        "id": "qq-lifo", "prompt": "Which of these are LIFO (last in, first out)?",
+        "allowMultiple": true,
+        "options": [
+          { "id": "a", "text": "A stack" }, { "id": "b", "text": "A queue" },
+          { "id": "c", "text": "The function call stack" }, { "id": "d", "text": "A FIFO buffer" }
+        ],
+        "correctOptionIds": ["a", "c"],
+        "explanation": "A stack and the call stack both remove the most recently added element first. Queues and FIFO buffers are first in, first out."
+      },
+      {
+        "id": "qq-log-n", "prompt": "Which operations run in O(log n) time?",
+        "allowMultiple": true,
+        "options": [
+          { "id": "a", "text": "Binary search on a sorted array" }, { "id": "b", "text": "Inserting into a binary heap" },
+          { "id": "c", "text": "Scanning an unsorted array for the maximum" }, { "id": "d", "text": "Accessing an array element by index" }
+        ],
+        "correctOptionIds": ["a", "b"],
+        "explanation": "Binary search halves the range each step and heap insert sifts up one level per step. A linear scan is O(n); array indexing is O(1)."
+      }
+    ]
+  },
+  {
+    "id": "quiz-graphs-deep-dive", "subjectId": "sub-dsa", "title": "Graphs deep dive",
+    "description": "Traversals, topological sort and shortest paths.",
+    "requiredEntitlement": "quiz:graphs-deep-dive",
+    "questions": [
+      {
+        "id": "qq-bfs-shortest", "prompt": "Which algorithm finds the shortest path in an unweighted graph?",
+        "allowMultiple": false,
+        "options": [
+          { "id": "a", "text": "Breadth-first search" }, { "id": "b", "text": "Depth-first search" },
+          { "id": "c", "text": "Kruskal's algorithm" }
+        ],
+        "correctOptionIds": ["a"],
+        "explanation": "BFS visits nodes in order of distance from the start, so the first time it reaches a node is along a shortest path."
+      },
+      {
+        "id": "qq-topo", "prompt": "Which can be used to produce a topological order of a DAG?",
+        "allowMultiple": true,
+        "options": [
+          { "id": "a", "text": "Kahn's algorithm (in-degree BFS)" }, { "id": "b", "text": "DFS post-order, reversed" },
+          { "id": "c", "text": "Dijkstra's algorithm" }
+        ],
+        "correctOptionIds": ["a", "b"],
+        "explanation": "Both Kahn's algorithm and reversed DFS post-order give a valid topological order. Dijkstra finds shortest paths."
+      },
+      {
+        "id": "qq-negative", "prompt": "Which shortest-path algorithm handles negative edge weights?",
+        "allowMultiple": false,
+        "options": [
+          { "id": "a", "text": "Dijkstra" }, { "id": "b", "text": "Bellman-Ford" }, { "id": "c", "text": "BFS" }
+        ],
+        "correctOptionIds": ["b"],
+        "explanation": "Bellman-Ford relaxes every edge V-1 times and can detect negative cycles. Dijkstra assumes non-negative weights."
+      }
+    ]
+  }
+]

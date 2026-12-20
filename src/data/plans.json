@@ -1,0 +1,25 @@
+[
+  {
+    "id": "plan-free", "name": "Free", "billingType": "free", "isPublic": true,
+    "entitlements": ["course:dsa-core", "quiz:dsa-basics"],
+    "features": ["DSA Core roadmap", "Progress tracking", "DSA basics quiz"]
+  },
+  {
+    "id": "plan-pro-monthly", "name": "Pro Monthly", "billingType": "recurring", "interval": "month",
+    "priceMinor": 1200, "currency": "USD", "isPublic": true,
+    "entitlements": ["course:*", "quiz:*"],
+    "features": ["Everything in Free", "All courses", "All quizzes", "New courses as they launch"]
+  },
+  {
+    "id": "plan-pro-annual", "name": "Pro Annual", "billingType": "recurring", "interval": "year",
+    "priceMinor": 9600, "currency": "USD", "isPublic": true,
+    "entitlements": ["course:*", "quiz:*"],
+    "features": ["Everything in Pro Monthly", "Billed once a year"]
+  },
+  {
+    "id": "plan-lifetime", "name": "Lifetime", "billingType": "lifetime",
+    "priceMinor": 24900, "currency": "USD", "isPublic": false,
+    "entitlements": ["course:*", "quiz:*", "feature:*"],
+    "features": ["Everything, forever"]
+  }
+]

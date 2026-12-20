@@ -1,0 +1,10 @@
+[
+  {
+    "id": "user-learner", "email": "learner@demo.dev", "name": "Lee Learner", "role": "learner",
+    "provider": "password", "monthlyGoal": 20, "createdAt": "2026-06-01T09:00:00.000Z", "password": "demo1234"
+  },
+  {
+    "id": "user-admin", "email": "admin@demo.dev", "name": "Ada Admin", "role": "admin",
+    "provider": "password", "monthlyGoal": 30, "createdAt": "2026-05-01T09:00:00.000Z", "password": "demo1234"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  { "userId": "user-learner", "itemId": "q-two-sum", "status": "solved", "daysAgo": 70, "bookmarked": false, "note": "Hash map of value → index; one pass." },
+  { "userId": "user-learner", "itemId": "q-group-anagrams", "status": "solved", "daysAgo": 52, "bookmarked": true },
+  { "userId": "user-learner", "itemId": "q-valid-palindrome", "status": "solved", "daysAgo": 40, "bookmarked": false },
+  { "userId": "user-learner", "itemId": "q-3sum", "status": "solved", "daysAgo": 25, "bookmarked": true, "note": "Sort first, skip duplicates." },
+  { "userId": "user-learner", "itemId": "q-best-time-stock", "status": "solved", "daysAgo": 9, "bookmarked": false },
+  { "userId": "user-learner", "itemId": "q-valid-parentheses", "status": "solved", "daysAgo": 2, "bookmarked": false },
+  { "userId": "user-learner", "itemId": "q-binary-search", "status": "solved", "daysAgo": 1, "bookmarked": false },
+  { "userId": "user-learner", "itemId": "q-min-window", "status": "attempted", "bookmarked": true },
+  { "userId": "user-learner", "itemId": "q-reverse-linked-list", "status": "solved", "daysAgo": 0, "bookmarked": false }
+]

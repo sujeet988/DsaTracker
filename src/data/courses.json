@@ -1,0 +1,17 @@
+[
+  {
+    "id": "course-dsa-core", "subjectId": "sub-dsa", "title": "DSA Core", "slug": "dsa-core",
+    "description": "The essential patterns behind most coding interview questions, in a guided order.",
+    "status": "published", "accessLevel": "free", "requiredEntitlement": "course:dsa-core"
+  },
+  {
+    "id": "course-system-design", "subjectId": "sub-sd", "title": "System Design", "slug": "system-design",
+    "description": "Scalability, storage, caching and real interview case studies.",
+    "status": "published", "accessLevel": "paid", "requiredEntitlement": "course:system-design"
+  },
+  {
+    "id": "course-ai-engineering", "subjectId": "sub-ai", "title": "AI Engineering", "slug": "ai-engineering",
+    "description": "Build with LLMs: prompting, retrieval, evaluation and agents.",
+    "status": "soon", "accessLevel": "paid", "requiredEntitlement": "course:ai-engineering"
+  }
+]
