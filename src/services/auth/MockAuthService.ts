@@ -1,4 +1,5 @@
 import { appConfig } from "@/config/app";
+import { demoAdminEmails, demoGoogleAccount } from "@/config/demo";
 import { delay, newId, publicUser, read, write, type StoredUser } from "@/services/repositories/local/db";
 import type { User } from "@/types";
 import { AuthError, type AuthService, type SignupInput } from "./AuthService";
@@ -47,23 +48,30 @@ export class MockAuthService implements AuthService {
     return publicUser(user);
   }
 
-  /** Simulates Google sign-in with a fixed demo Google account. */
+  /**
+   * Simulates Google sign-in with the account from config/demo.ts (no real Google popup).
+   * TODO(extension): replace with a real OAuth flow in a Firebase/Supabase/API AuthService.
+   */
   async loginWithGoogle(): Promise<User> {
     await delay();
+    const { email, name } = demoGoogleAccount;
+    const role = demoAdminEmails.includes(email.toLowerCase()) ? "admin" : "learner";
     const users = read("users");
-    const email = "google.user@demo.dev";
-    let user = users.find((u) => u.email === email);
+    let user = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
     if (!user) {
       user = {
         id: newId("user"),
         email,
-        name: "Google User",
-        role: "learner",
+        name,
+        role,
         provider: "google",
         monthlyGoal: appConfig.defaults.monthlyGoal,
         createdAt: new Date().toISOString(),
       };
       write("users", [...users, user]);
+    } else if (user.role !== role && role === "admin") {
+      user = { ...user, role };
+      write("users", users.map((u) => (u.id === user!.id ? user! : u)));
     }
     session.set(user.id);
     return publicUser(user);

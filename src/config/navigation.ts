@@ -13,14 +13,10 @@ export interface NavItem {
   soon?: boolean;
 }
 
-/** Sidebar order. Add a page here and in the router. */
+/** Sidebar order. Add a page here and in the router. Quizzes, Courses, Billing and Admin return in later phases. */
 export const NAV_ITEMS: NavItem[] = [
   { to: "/app", label: "Dashboard", icon: "grid-1x2", end: true, bottomTab: true },
   { to: "/app/roadmap", label: "Roadmap", icon: "signpost-split", bottomTab: true },
-  { to: "/app/courses", label: "Courses", icon: "collection" },
   { to: "/app/questions", label: "Questions", icon: "list-check", bottomTab: true },
-  { to: "/app/quizzes", label: "Quizzes", icon: "patch-question", bottomTab: true },
-  { to: "/app/billing", label: "Plans & billing", icon: "credit-card" },
-  { to: "/app/admin", label: "Admin", icon: "shield-lock", permission: "admin:view" },
   { to: "/app/practice", label: "Practice", icon: "code-slash", soon: true },
 ];

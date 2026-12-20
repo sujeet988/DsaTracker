@@ -1,7 +1,8 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import { createBrowserRouter, Navigate, type RouteObject } from "react-router-dom";
 import { Loading } from "@/components/States";
-import { GuestOnly } from "./guards";
+import { AppLayout } from "./AppLayout";
+import { GuestOnly, RequireAuth } from "./guards";
 import { PublicLayout } from "./PublicLayout";
 
 const page = (factory: () => Promise<{ default: React.ComponentType }>): ReactNode => {
@@ -28,7 +29,22 @@ export const routes: RouteObject[] = [
       },
     ],
   },
-  // App routes are added feature by feature (see README build order).
+  {
+    path: "/app",
+    element: <RequireAuth />,
+    children: [
+      {
+        element: <AppLayout />,
+        children: [
+          { index: true, element: page(() => import("@/features/dashboard/DashboardPage")) },
+          { path: "roadmap", element: page(() => import("@/features/roadmap/RoadmapPage")) },
+          { path: "questions", element: page(() => import("@/features/questions/QuestionsPage")) },
+          { path: "profile", element: page(() => import("@/features/profile/ProfilePage")) },
+          // Added in later phases: courses, quizzes, billing, admin (behind RequireAdmin).
+        ],
+      },
+    ],
+  },
   { path: "*", element: <Navigate to="/" replace /> },
 ];
 

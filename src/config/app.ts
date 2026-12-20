@@ -24,6 +24,8 @@ export const appConfig = {
     useApi: flag(import.meta.env.VITE_USE_API, false),
     demoMode: flag(import.meta.env.VITE_DEMO_MODE, true),
     payments: false,
+    /** Plans, billing and paid-content pages. Off while the app focuses on the free DSA course. */
+    billing: false,
     googleSignIn: true,
   },
 } as const;

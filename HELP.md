@@ -10,9 +10,9 @@ After every phase these must pass: `npm run build` and `npm test`.
 |---|---|---|
 | 0 | Setup: Vite, React, TypeScript, Bootstrap theme, types, seed data, repositories, config | Done |
 | 1 | Public Home page, public Courses page, Login and Sign up pages (mock auth) | Done |
-| 2 | App shell and sign-in flow | Next |
-| 3 | Questions | Planned |
-| 4 | Roadmap and Dashboard | Planned (code written, not connected) |
+| 2 | App shell, sign-in (simulated Google), Profile with logout | Done |
+| 3 | Questions: list, search, filters, status, bookmarks, notes, bulk actions, admin add/edit/delete | Done (built early) |
+| 4 | Roadmap and Dashboard | Connected, needs a visual check |
 | 5 | Quizzes | Planned |
 | 6 | Courses, Plans & billing, locked content | Planned |
 | 7 | Profile and Admin | Planned |

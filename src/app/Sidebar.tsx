@@ -17,7 +17,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { viewer } = useViewer();
   const subjects = useSubjects();
   const activeSubject = subjects.data?.find((s) => s.slug === appConfig.activeSubjectSlug);
-  const showUpgrade = viewer && viewer.user.role !== "admin" && !isPaidPlan(viewer.plan);
+  const showUpgrade = appConfig.features.billing && viewer && viewer.user.role !== "admin" && !isPaidPlan(viewer.plan);
   const items = NAV_ITEMS.filter((item) => !item.permission || can(user, item.permission));
 
   return (
