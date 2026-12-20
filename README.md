@@ -35,6 +35,8 @@ Optional settings go in a `.env` file (copy `.env.example`):
 
 **Reset the data:** clear this site's localStorage in the browser (keys start with `dsa:v1:`).
 
+**Deploying:** see [deployment/prod-deployment-notes.md](deployment/prod-deployment-notes.md) (Azure Static Web Apps or Blob Storage).
+
 ## What works today
 
 - Public Home page, Courses page, Log in and Sign up (mock auth), light and dark mode.
