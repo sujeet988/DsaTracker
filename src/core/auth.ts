@@ -9,7 +9,7 @@ interface AuthState {
   init(): Promise<void>;
   login(email: string, password: string): Promise<User>;
   signup(input: SignupInput): Promise<User>;
-  loginWithGoogle(): Promise<User>;
+  loginWithGoogle(): Promise<User | null>;
   logout(): Promise<void>;
   setUser(user: User): void;
 }
@@ -34,7 +34,7 @@ export const useAuth = create<AuthState>((set) => ({
   },
   async loginWithGoogle() {
     const user = await authService.loginWithGoogle();
-    set({ user });
+    if (user) set({ user });
     return user;
   },
   async logout() {

@@ -282,6 +282,8 @@ Set a **budget alert** in Azure Cost Management so a surprise cannot grow.
 
 ## 10. Going from demo to real production
 
+**Real Google sign-in and a shared database are built in (Supabase).** Follow [supabase-google-setup.md](supabase-google-setup.md). Points 1 to 5 below are then mostly covered, except payments and the known limits listed in that file.
+
 Do this before real users, real passwords or money. The app is built for it: only the files named below change, and the pages stay the same.
 
 1. **Backend and database.** Build an API for the data (users, progress, questions, courses, plans, quiz attempts). On Azure that could be Azure Functions or Container Apps with Azure SQL or Cosmos DB. Static Web Apps can host a linked API (Azure Functions) in the same project.

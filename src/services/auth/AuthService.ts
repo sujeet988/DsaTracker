@@ -7,15 +7,15 @@ export interface SignupInput {
 }
 
 /**
- * Authentication contract. MockAuthService implements it locally.
- * TODO(extension): add FirebaseAuthService / SupabaseAuthService / ApiAuthService implementing this,
- * and pick it in src/services/index.ts. Email verification and password reset belong here too.
+ * Authentication contract. MockAuthService (demo) and SupabaseAuthService (real accounts) implement it;
+ * src/services/index.ts picks one. Password reset belongs here too when it is built.
  */
 export interface AuthService {
   getCurrentUser(): Promise<User | null>;
   login(email: string, password: string): Promise<User>;
   signup(input: SignupInput): Promise<User>;
-  loginWithGoogle(): Promise<User>;
+  /** Resolves with the user, or null when the browser is being sent to Google (real OAuth redirect). */
+  loginWithGoogle(): Promise<User | null>;
   logout(): Promise<void>;
 }
 

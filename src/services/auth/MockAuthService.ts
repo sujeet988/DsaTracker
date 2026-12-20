@@ -52,7 +52,7 @@ export class MockAuthService implements AuthService {
    * Simulates Google sign-in with the account from config/demo.ts (no real Google popup).
    * TODO(extension): replace with a real OAuth flow in a Firebase/Supabase/API AuthService.
    */
-  async loginWithGoogle(): Promise<User> {
+  async loginWithGoogle(): Promise<User | null> {
     await delay();
     const { email, name } = demoGoogleAccount;
     const role = demoAdminEmails.includes(email.toLowerCase()) ? "admin" : "learner";

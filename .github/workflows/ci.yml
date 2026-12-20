@@ -43,8 +43,11 @@ jobs:
       - name: Build (production)
         run: npm run build
         env:
-          VITE_USE_API: "false"
-          VITE_DEMO_MODE: "true"
+          # Set these under GitHub > Settings > Secrets and variables > Actions > Variables.
+          # Without them the build is the browser demo. The Supabase URL and anon key are public values.
+          VITE_BACKEND: ${{ vars.VITE_BACKEND || 'local' }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
 
       - name: Check the build output
         run: |

@@ -1,6 +1,7 @@
 import { assertCan, ForbiddenError, hasAccess } from "@/core/permissions";
+import { applyStatus, blankProgress } from "@/core/progress";
 import { moveToModule, nextPatternOrder, patternNameTaken } from "@/core/patterns";
-import { entitlementsFor } from "@/core/plans";
+import { entitlementsFor, subscriptionEnd } from "@/core/plans";
 import { scoreQuiz } from "@/core/quiz";
 import { session } from "@/services/auth/session";
 import type { Course, ID, ItemProgress, Module, QuestionItem, Subscription, User } from "@/types";
@@ -127,15 +128,6 @@ const content: ContentRepository = {
   },
 };
 
-function blankProgress(userId: ID, itemId: ID): ItemProgress {
-  return { userId, itemId, status: "todo", bookmarked: false, updatedAt: new Date().toISOString() };
-}
-
-function applyStatus(p: ItemProgress, status: ItemProgress["status"], now: string): ItemProgress {
-  if (status === p.status) return p;
-  return { ...p, status, solvedAt: status === "solved" ? now : undefined, updatedAt: now };
-}
-
 const progress: ProgressRepository = {
   async listMine() {
     await delay();
@@ -215,15 +207,12 @@ function replaceSubscription(userId: ID, planId: ID, source: Subscription["sourc
     write("subscriptions", subs);
     return null;
   }
-  const end = new Date();
-  if (plan.interval === "month") end.setMonth(end.getMonth() + 1);
-  if (plan.interval === "year") end.setFullYear(end.getFullYear() + 1);
   const sub: Subscription = {
     id: newId("sub"),
     userId,
     planId,
     status: "active",
-    currentPeriodEnd: plan.billingType === "recurring" ? end.toISOString() : undefined,
+    currentPeriodEnd: subscriptionEnd(plan),
     source,
   };
   write("subscriptions", [...subs, sub]);

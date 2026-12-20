@@ -22,8 +22,9 @@ export function AuthShell({ title, children, footer }: Props) {
     setBusy(true);
     setError(null);
     try {
-      await loginWithGoogle();
-      navigate(from, { replace: true });
+      const user = await loginWithGoogle();
+      // No user means the browser is being sent to Google; the app resumes when it comes back.
+      if (user) navigate(from, { replace: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Google sign-in failed.");
       setBusy(false);

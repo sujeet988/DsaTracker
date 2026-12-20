@@ -29,6 +29,15 @@ export function entitlementsFor(plans: readonly Plan[], subs: readonly Subscript
   return [...set];
 }
 
+/** When a new subscription to this plan ends. Only recurring plans end. */
+export function subscriptionEnd(plan: Plan, from = new Date()): string | undefined {
+  if (plan.billingType !== "recurring") return undefined;
+  const end = new Date(from);
+  if (plan.interval === "month") end.setMonth(end.getMonth() + 1);
+  if (plan.interval === "year") end.setFullYear(end.getFullYear() + 1);
+  return end.toISOString();
+}
+
 export function isPaidPlan(plan: Plan): boolean {
   return plan.billingType !== "free";
 }

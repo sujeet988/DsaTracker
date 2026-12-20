@@ -4,6 +4,14 @@
  */
 const flag = (value: string | undefined, fallback: boolean) => (value === undefined ? fallback : value === "true");
 
+/** Where data and sign-in come from. "local" = browser demo, "supabase" = real accounts and database. */
+export type Backend = "local" | "rest" | "supabase";
+function backend(): Backend {
+  const value = import.meta.env.VITE_BACKEND;
+  if (value === "supabase" || value === "rest" || value === "local") return value;
+  return flag(import.meta.env.VITE_USE_API, false) ? "rest" : "local";
+}
+
 export const appConfig = {
   name: "AlgoTrail",
   tagline: "Practice data structures and algorithms, one pattern at a time.",
@@ -21,7 +29,7 @@ export const appConfig = {
   },
 
   features: {
-    useApi: flag(import.meta.env.VITE_USE_API, false),
+    backend: backend(),
     demoMode: flag(import.meta.env.VITE_DEMO_MODE, true),
     payments: false,
     /** Plans, billing and paid-content pages. Off while the app focuses on the free DSA course. */
