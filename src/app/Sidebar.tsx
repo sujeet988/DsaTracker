@@ -12,6 +12,7 @@ import { isPaidPlan } from "@/core/plans";
 import { useSubjects, useViewer } from "@/core/queries";
 import { CourseTree } from "./CourseTree";
 import { OtherCourses } from "./OtherCourses";
+import { SidebarProgress } from "./SidebarProgress";
 import { SidebarSearch } from "./SidebarSearch";
 
 function SectionLabel({ children }: { children: string }) {
@@ -67,13 +68,13 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                 {item.soon ? (
                   // TODO(extension): in-browser code editor
                   <span className="nav-link disabled" aria-disabled="true">
-                    <i className={`bi bi-${item.icon}`} aria-hidden="true" />
+                    <span className={`icon-tile tone-${item.tone}`}><i className={`bi bi-${item.icon}`} aria-hidden="true" /></span>
                     {item.label}
                     <span className="badge rounded-pill text-bg-secondary ms-auto">Soon</span>
                   </span>
                 ) : (
                   <NavLink to={item.to} end={item.end} className="nav-link" onClick={onNavigate}>
-                    <i className={`bi bi-${item.icon}`} aria-hidden="true" />
+                    <span className={`icon-tile tone-${item.tone}`}><i className={`bi bi-${item.icon}`} aria-hidden="true" /></span>
                     {item.label}
                   </NavLink>
                 )}
@@ -88,6 +89,8 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <OtherCourses />
         </nav>
       </div>
+
+      <SidebarProgress onNavigate={onNavigate} />
 
       {showUpgrade && (
         <div className="px-3 pb-3">

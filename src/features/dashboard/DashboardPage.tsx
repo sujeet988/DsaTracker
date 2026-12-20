@@ -41,8 +41,8 @@ export default function DashboardPage() {
 
       <Row className="g-3 mb-3">
         <Col lg={7}>
-          <div className="card card-body h-100">
-            <h2 className="h6 text-body-secondary text-uppercase">Continue where you left off</h2>
+          <div className="card card-body card-hero h-100">
+            <h2 className="h6 text-uppercase" style={{ opacity: 0.85 }}>Continue where you left off</h2>
             {next ? (
               <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div className="fs-5">
@@ -51,7 +51,7 @@ export default function DashboardPage() {
                     {modules.find((m) => m.id === next.moduleId)?.title}
                   </div>
                 </div>
-                <Link to={`/app/questions?pattern=${next.moduleId}`} className="btn btn-primary">
+                <Link to={`/app/questions?pattern=${next.moduleId}`} className="btn btn-light">
                   Go to questions
                 </Link>
               </div>
@@ -61,7 +61,7 @@ export default function DashboardPage() {
           </div>
         </Col>
         <Col sm={6} lg={2}>
-          <div className="card card-body h-100">
+          <div className="card card-body card-warm h-100">
             <div className="small text-body-secondary">Current streak</div>
             <div className="stat-value">
               <i className="bi bi-fire text-warning" aria-hidden="true" /> {streak}
@@ -70,7 +70,7 @@ export default function DashboardPage() {
           </div>
         </Col>
         <Col sm={6} lg={3}>
-          <div className="card card-body h-100">
+          <div className="card card-body card-fresh h-100">
             <div className="small text-body-secondary">Solved</div>
             <div className="stat-value">
               {summary.solved}

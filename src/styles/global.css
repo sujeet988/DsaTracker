@@ -7,14 +7,28 @@
   --topbar-height: 56px;
   --bottombar-height: 64px;
   --card-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
+  --app-bg:
+    radial-gradient(900px 420px at 90% -120px, rgb(20 184 166 / 0.2), transparent 70%),
+    radial-gradient(700px 380px at 5% -80px, rgb(99 102 241 / 0.12), transparent 70%),
+    #eef3f9;
 }
 
 [data-bs-theme="dark"] {
   --card-shadow: none;
+  --app-bg:
+    radial-gradient(900px 420px at 90% -120px, rgb(20 184 166 / 0.14), transparent 70%),
+    radial-gradient(700px 380px at 5% -80px, rgb(99 102 241 / 0.12), transparent 70%),
+    #0b1120;
 }
 
 body {
   -webkit-font-smoothing: antialiased;
+}
+
+/* App pages sit on a soft tint so white cards stand out */
+.app-main {
+  background: var(--app-bg);
+  background-attachment: fixed;
 }
 
 /* Visible focus everywhere */
@@ -74,7 +88,7 @@ body {
 
 /* ---------- App shell ---------- */
 .sidebar {
-  background: var(--brand-navy);
+  background: linear-gradient(180deg, #0f172a 0%, #0c2231 55%, #0b3a3f 100%);
   color: #cbd5e1;
   width: var(--sidebar-width);
 }
@@ -456,4 +470,163 @@ body {
   --bs-btn-active-border-color: #94a3b8;
   --bs-btn-disabled-color: #94a3b8;
   --bs-btn-disabled-border-color: #475569;
+}
+
+/* ---------- Sidebar polish ---------- */
+.icon-tile {
+  --tone: #5eead4;
+  width: 32px;
+  height: 32px;
+  border-radius: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  font-size: 1rem;
+}
+.tone-teal { --tone: #5eead4; }
+.tone-violet { --tone: #c4b5fd; }
+.tone-amber { --tone: #fcd34d; }
+.tone-sky { --tone: #7dd3fc; }
+.tone-slate { --tone: #94a3b8; }
+
+.sidebar .nav-link {
+  position: relative;
+  padding: 0.45rem 0.6rem;
+  transition: background-color 0.15s;
+}
+.sidebar .nav-link.active {
+  background: linear-gradient(90deg, rgb(94 234 212 / 0.22), rgb(94 234 212 / 0.05));
+  color: #fff;
+  font-weight: 600;
+}
+.sidebar .nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 20%;
+  bottom: 20%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--brand-teal-light);
+}
+.sidebar .nav-link.active .icon-tile {
+  background: var(--tone);
+  color: #0f172a;
+}
+.sidebar .tree-link.active {
+  background: rgb(94 234 212 / 0.16);
+  color: #fff;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #475569;
+  flex-shrink: 0;
+}
+.status-dot.doing {
+  background: #fbbf24;
+}
+.status-dot.done {
+  background: #4ade80;
+}
+
+.progress-card {
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+.progress-card:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.progress-card .progress-bar {
+  background: linear-gradient(90deg, #2dd4bf, #5eead4);
+}
+
+.sidebar .user-row {
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(0 0 0 / 0.18);
+}
+.sidebar .avatar {
+  box-shadow: 0 0 0 2px #0b3a3f, 0 0 0 4px #2dd4bf;
+}
+
+/* Top bar chips with color */
+.stat-chip:first-child {
+  background: #fff3d6;
+  color: #7a4b00;
+}
+.stat-chip:last-child {
+  background: #dcf5e7;
+  color: #11603a;
+}
+[data-bs-theme="dark"] .stat-chip:first-child {
+  background: rgb(251 191 36 / 0.15);
+  color: #fcd34d;
+}
+[data-bs-theme="dark"] .stat-chip:last-child {
+  background: rgb(74 222 128 / 0.15);
+  color: #86efac;
+}
+
+/* ---------- Colored dashboard cards ---------- */
+.card-hero {
+  background: linear-gradient(135deg, #0f766e 0%, #0e5e6f 60%, #3730a3 130%);
+  border: 0;
+  color: #fff;
+}
+.card-hero a:not(.btn),
+.card-hero .text-body-secondary {
+  color: rgb(255 255 255 / 0.88) !important;
+}
+.card-hero a:not(.btn) {
+  color: #fff !important;
+}
+.card-hero .difficulty-Easy,
+.card-hero .difficulty-Medium,
+.card-hero .difficulty-Hard {
+  color: #fde68a !important;
+}
+.card-hero .btn-light {
+  color: #0f766e;
+  font-weight: 700;
+}
+.card-warm {
+  background: #fff6e0;
+  border-color: #f6d98b;
+  color: #5b3a00;
+}
+.card-fresh {
+  background: #e8f7ef;
+  border-color: #a9dfc2;
+  color: #0f4d2e;
+}
+.card-warm .text-body-secondary,
+.card-fresh .text-body-secondary {
+  color: inherit !important;
+  opacity: 0.8;
+}
+.card-fresh .difficulty-Easy { color: #0f6a36; }
+.card-fresh .difficulty-Medium { color: #8a4b00; }
+.card-fresh .difficulty-Hard { color: #a31f1f; }
+[data-bs-theme="dark"] .card-warm {
+  background: rgb(251 191 36 / 0.12);
+  border-color: rgb(251 191 36 / 0.35);
+  color: #fde68a;
+}
+[data-bs-theme="dark"] .card-fresh {
+  background: rgb(74 222 128 / 0.1);
+  border-color: rgb(74 222 128 / 0.3);
+  color: #bbf7d0;
+}
+[data-bs-theme="dark"] .card-fresh .difficulty-Easy,
+[data-bs-theme="dark"] .card-fresh .difficulty-Medium,
+[data-bs-theme="dark"] .card-fresh .difficulty-Hard {
+  color: inherit;
 }

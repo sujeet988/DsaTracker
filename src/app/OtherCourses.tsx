@@ -11,7 +11,7 @@ export function OtherCourses() {
       {others.map((course) => (
         <li key={course.id}>
           <span className="nav-link disabled" aria-disabled="true">
-            <i className={`bi bi-${course.accessLevel === "paid" ? "lock" : "collection"}`} aria-hidden="true" />
+            <span className="icon-tile tone-slate"><i className={`bi bi-${course.accessLevel === "paid" ? "lock" : "collection"}`} aria-hidden="true" /></span>
             <span className="flex-grow-1">{course.title}</span>
             <span className="badge rounded-pill text-bg-secondary">{course.status === "soon" ? "Soon" : "Pro"}</span>
           </span>

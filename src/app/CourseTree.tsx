@@ -18,7 +18,7 @@ export function CourseTree({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div>
       <button type="button" className="nav-link tree-toggle w-100" aria-expanded={open} aria-controls="course-tree" onClick={() => setOpen(!open)}>
-        <i className="bi bi-braces" aria-hidden="true" />
+        <span className="icon-tile tone-sky"><i className="bi bi-braces" aria-hidden="true" /></span>
         <span className="flex-grow-1 text-start">{marketing.sidebar.courseTreeTitle}</span>
         <span className="small">{solved}/{total}</span>
         <i className={`bi bi-chevron-${open ? "up" : "down"} small`} aria-hidden="true" />
@@ -30,6 +30,7 @@ export function CourseTree({ onNavigate }: { onNavigate?: () => void }) {
             return (
               <li key={s.module.id}>
                 <Link to={`/app/questions?pattern=${s.module.id}`} className={`tree-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined} onClick={onNavigate}>
+                  <span className={`status-dot ${s.solved === s.total ? "done" : s.solved > 0 ? "doing" : ""}`} aria-hidden="true" />
                   <span className="flex-grow-1">{s.module.title}</span>
                   <span className={`small ${s.solved === s.total ? "text-success-emphasis" : ""}`}>
                     {s.solved === s.total ? <i className="bi bi-check-circle-fill" aria-label="Completed" role="img" /> : `${s.solved}/${s.total}`}
