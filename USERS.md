@@ -1,7 +1,7 @@
 # Test users
 
 All accounts are fake demo accounts that live only in your browser's localStorage.
-Log in at http://127.0.0.1:5173/login (or click the "Fill ..." buttons under the form).
+Log in at http://127.0.0.1:5173/login.
 
 | Role | Email (username) | Password | Plan | Can add / edit / delete questions |
 |---|---|---|---|---|

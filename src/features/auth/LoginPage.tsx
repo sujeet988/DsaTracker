@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Alert, Button, Form, Spinner } from "react-bootstrap";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { demoAccounts } from "@/config/demo";
 import { useAuth } from "@/core/auth";
 import { AuthShell } from "./AuthShell";
 import { loginSchema, type LoginValues } from "./schemas";
@@ -16,7 +15,6 @@ export default function LoginPage() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
@@ -60,25 +58,6 @@ export default function LoginPage() {
           Log in
         </Button>
       </Form>
-
-      {demoAccounts.length > 0 && (
-        <div className="mt-3 small text-body-secondary">
-          <div className="fw-semibold mb-1">Demo accounts</div>
-          {demoAccounts.map((a) => (
-            <button
-              type="button"
-              key={a.email}
-              className="btn btn-link btn-sm p-0 me-3"
-              onClick={() => {
-                setValue("email", a.email);
-                setValue("password", a.password);
-              }}
-            >
-              Fill {a.label.toLowerCase()} ({a.email})
-            </button>
-          ))}
-        </div>
-      )}
     </AuthShell>
   );
 }
