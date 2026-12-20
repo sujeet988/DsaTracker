@@ -19,7 +19,7 @@ describe("Login page", () => {
     expect(await screen.findByRole("heading", { name: "Log in" })).toBeInTheDocument();
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
     expect(screen.getByLabelText("Password")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Continue with Google/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Continue with Google/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/Demo accounts/)).not.toBeInTheDocument();
   });
 

@@ -1,4 +1,5 @@
 import { appConfig } from "@/config/app";
+import { localAdmin } from "@/config/demo";
 import coursesSeed from "@/data/courses.json";
 import itemsSeed from "@/data/items.json";
 import modulesSeed from "@/data/modules.json";
@@ -57,7 +58,7 @@ function seed(): Tables {
     attempts: [],
     plans: plansSeed as Plan[],
     subscriptions: [],
-    users: usersSeed as StoredUser[],
+    users: withSeedUsers([]),
   };
 }
 
@@ -107,11 +108,35 @@ export function read<K extends keyof Tables>(name: K): Tables[K] {
   return data;
 }
 
-/** Demo accounts added to the seed later still show up in browsers that already saved data. */
+const LOCAL_ADMIN_ID = "user-local-admin";
+
+/** The admin from .env.local, as a stored user. Undefined when it is not configured. */
+function localAdminUser(): StoredUser | undefined {
+  if (!localAdmin) return undefined;
+  return {
+    id: LOCAL_ADMIN_ID,
+    email: localAdmin.email,
+    name: localAdmin.name,
+    role: "admin",
+    provider: "password",
+    monthlyGoal: appConfig.defaults.monthlyGoal,
+    createdAt: new Date().toISOString(),
+    password: localAdmin.password,
+  };
+}
+
+/**
+ * Demo accounts added to the seed later still show up in browsers that already saved data.
+ * The .env.local admin is always refreshed, so changing its password there takes effect.
+ */
 function withSeedUsers(saved: StoredUser[]): StoredUser[] {
   const have = new Set(saved.map((u) => u.id));
   const missing = (usersSeed as StoredUser[]).filter((u) => !have.has(u.id));
-  return missing.length ? [...saved, ...missing] : saved;
+  const admin = localAdminUser();
+  const kept = admin ? saved.filter((u) => u.id !== LOCAL_ADMIN_ID) : saved;
+  const previous = saved.find((u) => u.id === LOCAL_ADMIN_ID);
+  const refreshed = admin ? [{ ...admin, createdAt: previous?.createdAt ?? admin.createdAt }] : [];
+  return [...kept, ...missing, ...refreshed];
 }
 
 export function write<K extends keyof Tables>(name: K, data: Tables[K]): void {

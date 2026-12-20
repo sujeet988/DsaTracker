@@ -17,3 +17,23 @@ export const demoAdminEmails = (import.meta.env.VITE_DEMO_ADMIN_EMAILS ?? "")
   .split(",")
   .map((email) => email.trim().toLowerCase())
   .filter(Boolean);
+
+interface AdminEnv {
+  VITE_ADMIN_EMAIL?: string;
+  VITE_ADMIN_PASSWORD?: string;
+  VITE_ADMIN_NAME?: string;
+}
+
+/**
+ * Your own admin login for the local demo, read from .env.local (git-ignored) so that no real
+ * email or password is ever committed. Returns undefined when it is not configured.
+ * Only for the local mock: a build that includes these values publishes them.
+ */
+export function localAdminFrom(env: AdminEnv) {
+  const email = env.VITE_ADMIN_EMAIL?.trim();
+  const password = env.VITE_ADMIN_PASSWORD;
+  if (!email || !password) return undefined;
+  return { email, password, name: env.VITE_ADMIN_NAME?.trim() || "Admin" };
+}
+
+export const localAdmin = localAdminFrom(import.meta.env);

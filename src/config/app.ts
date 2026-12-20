@@ -34,6 +34,7 @@ export const appConfig = {
     payments: false,
     /** Plans, billing and paid-content pages. Off while the app focuses on the free DSA course. */
     billing: false,
-    googleSignIn: true,
+    /** Off by default. Turn on with VITE_GOOGLE_SIGNIN=true (simulated locally, real with VITE_BACKEND=supabase). */
+    googleSignIn: flag(import.meta.env.VITE_GOOGLE_SIGNIN, false),
   },
 } as const;
