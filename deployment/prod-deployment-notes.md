@@ -79,7 +79,30 @@ The file `public/staticwebapp.config.json` is already in the project. It sends e
 7. Watch the build in your repo under the **Actions** tab. It takes about 2 to 3 minutes.
 8. When it is green, open the Static Web App in the portal and click the **URL** shown on the Overview page (it looks like `https://<random-name>.azurestaticapps.net`).
 
-> **Important:** Azure commits the workflow file to your GitHub repo. Run `git pull` on your computer **before** your next `git push`, or the push will be rejected.
+> **This repo already has its own pipeline** (`.github/workflows/ci.yml` and `cd.yml`, see [section 3.1](#31-the-github-actions-pipeline-ci-and-cd)). In step 3 choose the deployment source **Other** instead of GitHub, or delete the workflow file Azure adds, so two pipelines do not deploy the same site.
+>
+> **Important:** if you did let Azure add its workflow file, it commits it to your GitHub repo. Run `git pull` on your computer **before** your next `git push`, or the push will be rejected.
+
+### 3.1 The GitHub Actions pipeline (CI and CD)
+
+Two workflow files are in `.github/workflows/`:
+
+| File | Runs when | What it does |
+|---|---|---|
+| `ci.yml` | every pull request (and when `cd.yml` calls it) | `npm ci`, lint, unit tests, production build (`npm run build`), checks `dist/` is complete, uploads `dist` as an artifact |
+| `cd.yml` | every push to `main`, or by hand (Actions tab, **Run workflow**) | runs `ci.yml`, then uploads that exact `dist` to Azure Static Web Apps |
+
+One-time setup:
+
+1. In Azure, open your Static Web App, then **Manage deployment token**, and copy the token.
+2. In GitHub open the repo, then **Settings, Secrets and variables, Actions, New repository secret**. Name it `AZURE_STATIC_WEB_APPS_API_TOKEN` and paste the token.
+3. Optional: **Settings, Environments, production** lets you require an approval before each deploy.
+4. Push to `main`. Watch **Actions**: CI runs first, then Deploy.
+
+Notes:
+- The build runs on GitHub, where `.env.local` does not exist, so your private email is never baked in.
+- If a lint, test or build step fails, nothing is deployed.
+- To use Blob Storage (Option B) instead, replace the deploy step in `cd.yml` with the upload step from section 4.3.
 
 ### If the build fails in GitHub Actions
 

@@ -1,0 +1,44 @@
+# CD: deploy to Azure Static Web Apps when main changes.
+# Step 1 runs CI (lint, tests, production build). Step 2 deploys that build.
+#
+# One-time setup (see deployment/prod-deployment-notes.md):
+#   GitHub repo > Settings > Secrets and variables > Actions > New repository secret
+#   Name:  AZURE_STATIC_WEB_APPS_API_TOKEN
+#   Value: the deployment token from Azure portal > your Static Web App > Manage deployment token
+name: CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Download the build from CI
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: dist # already built, so upload as is
+          skip_app_build: true
+          skip_api_build: true

@@ -1,0 +1,55 @@
+# CI: check the code and build it in production mode.
+# Runs on every pull request. cd.yml also calls this file when main changes,
+# so the deploy always ships exactly what CI checked.
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      # "npm run build" = type check + "vite build", which is the production build.
+      # No .env.local exists on the runner, so no private values get baked in.
+      - name: Build (production)
+        run: npm run build
+        env:
+          VITE_USE_API: "false"
+          VITE_DEMO_MODE: "true"
+
+      - name: Check the build output
+        run: |
+          test -f dist/index.html
+          test -f dist/staticwebapp.config.json
+
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
