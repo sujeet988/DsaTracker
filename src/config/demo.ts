@@ -2,6 +2,8 @@
 export const demoAccounts = [
   { label: "Learner", email: "learner@demo.dev", password: "demo1234" },
   { label: "Admin", email: "admin@demo.dev", password: "demo1234" },
+  { label: "User 1", email: "user1@demo.dev", password: "user11234" },
+  { label: "User 2", email: "user2@demo.dev", password: "user21234" },
 ];
 
 /** The account the simulated "Continue with Google" button signs in as. Real values go in .env.local. */

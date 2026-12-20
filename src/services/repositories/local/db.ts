@@ -69,7 +69,8 @@ export function read<K extends keyof Tables>(name: K): Tables[K] {
   const raw = localStorage.getItem(key(name));
   if (raw) {
     try {
-      return JSON.parse(raw) as Tables[K];
+      const saved = JSON.parse(raw) as Tables[K];
+      return name === "users" ? (withSeedUsers(saved as StoredUser[]) as Tables[K]) : saved;
     } catch {
       /* fall through and reseed this table */
     }
@@ -77,6 +78,13 @@ export function read<K extends keyof Tables>(name: K): Tables[K] {
   const data = seed()[name];
   write(name, data);
   return data;
+}
+
+/** Demo accounts added to the seed later still show up in browsers that already saved data. */
+function withSeedUsers(saved: StoredUser[]): StoredUser[] {
+  const have = new Set(saved.map((u) => u.id));
+  const missing = (usersSeed as StoredUser[]).filter((u) => !have.has(u.id));
+  return missing.length ? [...saved, ...missing] : saved;
 }
 
 export function write<K extends keyof Tables>(name: K, data: Tables[K]): void {
