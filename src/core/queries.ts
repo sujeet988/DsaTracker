@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { repos } from "@/services";
-import type { CourseInput, ProfileInput, ProgressPatch, QuestionInput } from "@/services/repositories/interfaces";
+import type { CourseInput, PatternInput, ProfileInput, ProgressPatch, QuestionInput } from "@/services/repositories/interfaces";
 import type { Course, ID, ItemProgress, ProgressStatus, QuizAnswer, Viewer } from "@/types";
 import { useAuth } from "./auth";
 import { currentPlan, entitlementsFor } from "./plans";
@@ -116,6 +116,22 @@ export function useSaveQuestion() {
   return useMutation({
     mutationFn: ({ id, input }: { id?: ID; input: QuestionInput }) =>
       id ? repos.content.updateQuestion(id, input) : repos.content.createQuestion(input),
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.questions }),
+  });
+}
+
+export function useCreatePattern() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: PatternInput) => repos.content.createPattern(input),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["modules"] }),
+  });
+}
+
+export function useMoveQuestions() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ ids, moduleId }: { ids: ID[]; moduleId: ID }) => repos.content.moveQuestions(ids, moduleId),
     onSuccess: () => qc.invalidateQueries({ queryKey: qk.questions }),
   });
 }

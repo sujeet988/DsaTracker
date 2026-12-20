@@ -10,8 +10,7 @@ import { useAuth } from "@/core/auth";
 import { can } from "@/core/permissions";
 import { isPaidPlan } from "@/core/plans";
 import { useSubjects, useViewer } from "@/core/queries";
-import { CourseTree } from "./CourseTree";
-import { OtherCourses } from "./OtherCourses";
+import { SidebarCourses } from "./SidebarCourses";
 import { SidebarProgress } from "./SidebarProgress";
 import { SidebarSearch } from "./SidebarSearch";
 
@@ -85,8 +84,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
         <SectionLabel>Courses</SectionLabel>
         <nav aria-label="Courses" className="px-2">
-          <CourseTree onNavigate={onNavigate} />
-          <OtherCourses />
+          <SidebarCourses onNavigate={onNavigate} />
         </nav>
       </div>
 

@@ -37,7 +37,7 @@ describe("Questions page (end to end)", () => {
   it("lets an admin add a question", async () => {
     const user = userEvent.setup();
     await openQuestionsAs("admin@demo.dev");
-    await user.click(await screen.findByRole("button", { name: /Add question/ }));
+    await user.click(await screen.findByRole("button", { name: "Add question" }));
     const dialog = await screen.findByRole("dialog");
     await user.type(within(dialog).getByLabelText("Title"), "Product of Array Except Self");
     await user.type(within(dialog).getByLabelText("LeetCode link"), "https://leetcode.com/problems/product-of-array-except-self/");

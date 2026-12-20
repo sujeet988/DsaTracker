@@ -8,13 +8,15 @@ interface Props {
   /** The question being edited, or undefined when adding. */
   question?: QuestionItem;
   modules: Module[];
+  /** Pattern preselected when adding from a pattern section. */
+  defaultModuleId?: string;
   saving: boolean;
   onSubmit(values: { title: string; link: string; difficulty: Difficulty; moduleId: string }): void;
   onClose(): void;
 }
 
 /** Admin form to add or edit a question. */
-export function QuestionFormModal({ question, modules, saving, onSubmit, onClose }: Props) {
+export function QuestionFormModal({ question, modules, defaultModuleId, saving, onSubmit, onClose }: Props) {
   const {
     register,
     handleSubmit,
@@ -25,7 +27,7 @@ export function QuestionFormModal({ question, modules, saving, onSubmit, onClose
       title: question?.title ?? "",
       link: question?.link ?? "",
       difficulty: question?.difficulty ?? "Easy",
-      moduleId: question?.moduleId ?? modules[0]?.id ?? "",
+      moduleId: question?.moduleId ?? defaultModuleId ?? modules[0]?.id ?? "",
     },
   });
 

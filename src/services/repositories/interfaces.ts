@@ -22,6 +22,7 @@ import type {
  */
 
 export type QuestionInput = Pick<QuestionItem, "title" | "link" | "difficulty" | "moduleId">;
+export type PatternInput = Pick<Module, "courseId" | "title">;
 export type CourseInput = Pick<Course, "title" | "description" | "subjectId" | "accessLevel">;
 
 export interface ContentRepository {
@@ -30,6 +31,10 @@ export interface ContentRepository {
   createCourse(input: CourseInput): Promise<Course>;
   setCourseStatus(id: ID, status: Course["status"]): Promise<Course>;
   listModules(courseId?: ID): Promise<Module[]>;
+  /** Add a roadmap pattern (a module) to a course. */
+  createPattern(input: PatternInput): Promise<Module>;
+  /** Move questions into another pattern. */
+  moveQuestions(ids: ID[], moduleId: ID): Promise<void>;
   listItems(): Promise<Item[]>;
   listQuestions(): Promise<QuestionItem[]>;
   createQuestion(input: QuestionInput): Promise<QuestionItem>;

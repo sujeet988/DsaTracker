@@ -14,7 +14,7 @@ async function openApp() {
       <RouterProvider router={router} />
     </Providers>,
   );
-  await screen.findByRole("heading", { name: /Welcome back/ }, { timeout: 5000 });
+  await screen.findByRole("heading", { name: /Welcome back/ });
   return container.querySelector(".app-shell")!;
 }
 

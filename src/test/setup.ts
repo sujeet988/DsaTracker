@@ -1,5 +1,9 @@
 import "@testing-library/jest-dom/vitest";
+import { configure } from "@testing-library/react";
 import { afterEach } from "vitest";
+
+// Pages load lazily and fetch data; the first test in a file can take longer than the 1s default.
+configure({ asyncUtilTimeout: 5000 });
 
 // jsdom has no matchMedia; react-bootstrap uses it for the mobile drawer.
 if (!window.matchMedia) {

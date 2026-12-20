@@ -124,16 +124,17 @@ export interface RoadmapStep extends Count {
   state: "start" | "continue" | "review";
 }
 
-/** Roadmap steps (one per module) in order, with progress. Modules without questions are skipped. */
+/** Roadmap steps (one per module) in order, with progress. Modules without questions are skipped unless `includeEmpty`. */
 export function roadmapProgress(
   modules: readonly Module[],
   questions: readonly QuestionItem[],
   map: ProgressMap,
+  includeEmpty = false,
 ): RoadmapStep[] {
   const steps: RoadmapStep[] = [];
   for (const module of [...modules].sort((a, b) => a.order - b.order)) {
     const inModule = questions.filter((q) => q.moduleId === module.id);
-    if (inModule.length === 0) continue;
+    if (inModule.length === 0 && !includeEmpty) continue;
     const solved = inModule.filter((q) => isSolved(map, q.id)).length;
     const state = solved === 0 ? "start" : solved === inModule.length ? "review" : "continue";
     steps.push({ module, step: steps.length + 1, solved, total: inModule.length, state });

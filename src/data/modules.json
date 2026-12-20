@@ -1,10 +1,68 @@
 [
-  { "id": "mod-arrays", "courseId": "course-dsa-core", "title": "Arrays & Hashing", "order": 1 },
-  { "id": "mod-two-pointers", "courseId": "course-dsa-core", "title": "Two Pointers", "order": 2 },
-  { "id": "mod-sliding-window", "courseId": "course-dsa-core", "title": "Sliding Window", "order": 3 },
-  { "id": "mod-stack", "courseId": "course-dsa-core", "title": "Stack", "order": 4 },
-  { "id": "mod-binary-search", "courseId": "course-dsa-core", "title": "Binary Search", "order": 5 },
-  { "id": "mod-linked-list", "courseId": "course-dsa-core", "title": "Linked List", "order": 6 },
-  { "id": "mod-trees", "courseId": "course-dsa-core", "title": "Trees", "order": 7 },
-  { "id": "mod-graphs", "courseId": "course-dsa-core", "title": "Graphs", "order": 8 }
+  {
+    "id": "mod-arrays",
+    "courseId": "course-dsa-core",
+    "title": "Arrays & Hashing",
+    "order": 1
+  },
+  {
+    "id": "mod-two-pointers",
+    "courseId": "course-dsa-core",
+    "title": "Two Pointers",
+    "order": 2
+  },
+  {
+    "id": "mod-sliding-window",
+    "courseId": "course-dsa-core",
+    "title": "Sliding Window",
+    "order": 3
+  },
+  {
+    "id": "mod-stack",
+    "courseId": "course-dsa-core",
+    "title": "Stack",
+    "order": 4
+  },
+  {
+    "id": "mod-binary-search",
+    "courseId": "course-dsa-core",
+    "title": "Binary Search",
+    "order": 5
+  },
+  {
+    "id": "mod-linked-list",
+    "courseId": "course-dsa-core",
+    "title": "Linked List",
+    "order": 6
+  },
+  {
+    "id": "mod-trees",
+    "courseId": "course-dsa-core",
+    "title": "Trees",
+    "order": 7
+  },
+  {
+    "id": "mod-graphs",
+    "courseId": "course-dsa-core",
+    "title": "Graphs",
+    "order": 8
+  },
+  {
+    "id": "mod-sd-basics",
+    "courseId": "course-system-design",
+    "title": "Fundamentals",
+    "order": 1
+  },
+  {
+    "id": "mod-sd-storage",
+    "courseId": "course-system-design",
+    "title": "Data & Storage",
+    "order": 2
+  },
+  {
+    "id": "mod-sd-scale",
+    "courseId": "course-system-design",
+    "title": "Scaling & Reliability",
+    "order": 3
+  }
 ]

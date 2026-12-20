@@ -65,7 +65,34 @@ function key(name: keyof Tables) {
   return STORAGE_PREFIX + name;
 }
 
+/** Bump this when the seed data gains new records (courses, patterns, questions...). */
+const SEED_VERSION = "2";
+const CONTENT_TABLES = ["subjects", "courses", "modules", "items", "quizzes", "plans"] as const;
+
+/**
+ * Browsers that already saved data get the new seed records once, without losing their own edits.
+ * Saved values win over seed values; only missing records and missing fields are filled in.
+ */
+function upgradeSeed(): void {
+  const versionKey = STORAGE_PREFIX + "seed-version";
+  if (localStorage.getItem(versionKey) === SEED_VERSION) return;
+  const fresh = seed();
+  for (const name of CONTENT_TABLES) {
+    const raw = localStorage.getItem(key(name));
+    if (!raw) continue; // nothing saved yet, so the first read seeds the whole table
+    const saved = JSON.parse(raw) as { id: string }[];
+    const seedRows = fresh[name] as { id: string }[];
+    const savedById = new Map(saved.map((row) => [row.id, row]));
+    const merged = seedRows.map((row) => ({ ...row, ...savedById.get(row.id) }));
+    const extra = saved.filter((row) => !seedRows.some((s) => s.id === row.id));
+    // Keep the seed order for known rows, then rows added by the user.
+    write(name, [...merged, ...extra] as never);
+  }
+  localStorage.setItem(versionKey, SEED_VERSION);
+}
+
 export function read<K extends keyof Tables>(name: K): Tables[K] {
+  upgradeSeed();
   const raw = localStorage.getItem(key(name));
   if (raw) {
     try {

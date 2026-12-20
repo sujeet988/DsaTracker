@@ -29,6 +29,6 @@ describe("Login page", () => {
     await user.type(await screen.findByLabelText("Email"), "user1@demo.dev");
     await user.type(screen.getByLabelText("Password"), "user11234");
     await user.click(screen.getByRole("button", { name: "Log in" }));
-    expect(await screen.findByRole("heading", { name: /Welcome back, User/ }, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /Welcome back, User/ })).toBeInTheDocument();
   });
 });

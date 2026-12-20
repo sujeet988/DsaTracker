@@ -1,5 +1,5 @@
 import { hasAccess, type AccessSubject } from "./permissions";
-import type { Course } from "@/types";
+import type { Course, ID, Module, QuestionItem } from "@/types";
 
 export type CourseActionKind = "start-free" | "log-in" | "upgrade" | "open" | "empty" | "soon";
 
@@ -32,4 +32,11 @@ export function courseState(course: Course, { viewer, hasContent }: Options): Co
   return hasContent
     ? { kind: "open", label: "Open course", disabled: false }
     : { kind: "empty", label: "Content coming soon", disabled: true };
+}
+
+/** The patterns (modules) of one course, and the questions inside them. */
+export function courseContent(modules: readonly Module[], questions: readonly QuestionItem[], courseId: ID) {
+  const courseModules = modules.filter((m) => m.courseId === courseId);
+  const moduleIds = new Set(courseModules.map((m) => m.id));
+  return { modules: courseModules, questions: questions.filter((q) => moduleIds.has(q.moduleId)) };
 }

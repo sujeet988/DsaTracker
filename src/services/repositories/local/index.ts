@@ -1,8 +1,9 @@
 import { assertCan, ForbiddenError, hasAccess } from "@/core/permissions";
+import { moveToModule, nextPatternOrder, patternNameTaken } from "@/core/patterns";
 import { entitlementsFor } from "@/core/plans";
 import { scoreQuiz } from "@/core/quiz";
 import { session } from "@/services/auth/session";
-import type { Course, ID, ItemProgress, QuestionItem, Subscription, User } from "@/types";
+import type { Course, ID, ItemProgress, Module, QuestionItem, Subscription, User } from "@/types";
 import type {
   BillingRepository,
   ContentRepository,
@@ -68,6 +69,26 @@ const content: ContentRepository = {
     const mods = read("modules");
     return courseId ? mods.filter((m) => m.courseId === courseId) : mods;
   },
+  async createPattern({ courseId, title }) {
+    await delay();
+    assertCan(me(), "pattern:create");
+    const inCourse = read("modules").filter((m) => m.courseId === courseId);
+    if (patternNameTaken(inCourse.map((m) => m.title), title)) throw new Error("A pattern with this name already exists.");
+    const pattern: Module = {
+      id: newId("mod"),
+      courseId,
+      title: title.trim(),
+      order: nextPatternOrder(inCourse.map((m) => m.order)),
+    };
+    write("modules", [...read("modules"), pattern]);
+    return pattern;
+  },
+  async moveQuestions(ids, moduleId) {
+    await delay();
+    assertCan(me(), "question:update");
+    if (!read("modules").some((m) => m.id === moduleId)) throw new Error("Pattern not found");
+    write("items", moveToModule(read("items"), ids, moduleId));
+  },
   async listItems() {
     await delay();
     return read("items");
@@ -91,8 +112,10 @@ const content: ContentRepository = {
     const items = read("items");
     const existing = items.find((i) => i.id === id);
     if (!existing || existing.kind !== "question") throw new Error("Question not found");
-    const updated: QuestionItem = { ...existing, ...input };
-    write("items", items.map((i) => (i.id === id ? updated : i)));
+    // Changing the pattern also puts the question at the end of the new pattern.
+    const moved = moveToModule(items, [id], input.moduleId);
+    const updated: QuestionItem = { ...(moved.find((i) => i.id === id) as QuestionItem), ...input };
+    write("items", moved.map((i) => (i.id === id ? updated : i)));
     return updated;
   },
   async deleteQuestions(ids) {

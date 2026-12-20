@@ -29,6 +29,8 @@ export interface Course {
   title: string;
   slug: string;
   description: string;
+  /** Bootstrap Icons name, e.g. "diagram-3". */
+  icon?: string;
   status: CourseStatus;
   accessLevel: "free" | "paid";
   /** e.g. "course:system-design". Free courses may omit it. */

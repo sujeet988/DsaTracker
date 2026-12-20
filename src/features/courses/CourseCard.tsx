@@ -14,7 +14,6 @@ const DESTINATIONS = {
   "start-free": "/signup",
   "log-in": "/login",
   upgrade: "/app/billing",
-  open: "/app/roadmap",
 } as const;
 
 /** One course card, used on the public pages and inside the app. */
@@ -23,7 +22,8 @@ export function CourseCard({ course, viewer, hasContent }: Props) {
   const locked = state.kind === "upgrade" || state.kind === "log-in";
   const destination = state.kind in DESTINATIONS ? DESTINATIONS[state.kind as keyof typeof DESTINATIONS] : undefined;
   // Logged-in visitors on a free course go straight to the roadmap.
-  const to = state.kind === "start-free" && viewer ? "/app/roadmap" : destination;
+  const roadmap = `/app/roadmap?course=${course.slug}`;
+  const to = state.kind === "open" || (state.kind === "start-free" && viewer) ? roadmap : destination;
 
   return (
     <div className="card h-100">

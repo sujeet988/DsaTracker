@@ -25,6 +25,8 @@ export const remoteRepositories: Repositories = {
     createCourse: (input) => api<Course>("/courses", { method: "POST", ...json(input) }),
     setCourseStatus: (id, status) => api<Course>(`/courses/${id}`, { method: "PATCH", ...json({ status }) }),
     listModules: (courseId) => api<Module[]>(`/modules${courseId ? `?courseId=${courseId}` : ""}`),
+    createPattern: (input) => api<Module>("/modules", { method: "POST", ...json(input) }),
+    moveQuestions: (ids, moduleId) => api<void>("/questions/move", { method: "POST", ...json({ ids, moduleId }) }),
     listItems: () => api<Item[]>("/items"),
     listQuestions: () => api<QuestionItem[]>("/items?kind=question"),
     createQuestion: (input) => api<QuestionItem>("/questions", { method: "POST", ...json(input) }),

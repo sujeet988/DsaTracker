@@ -8,6 +8,7 @@ export type Action =
   | "question:create"
   | "question:update"
   | "question:delete"
+  | "pattern:create"
   | "course:create"
   | "course:publish"
   | "user:list"
@@ -18,6 +19,7 @@ const ALL_ACTIONS: readonly Action[] = [
   "question:create",
   "question:update",
   "question:delete",
+  "pattern:create",
   "course:create",
   "course:publish",
   "user:list",

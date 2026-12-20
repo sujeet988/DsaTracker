@@ -68,8 +68,8 @@ export interface PatternGroup {
   questions: QuestionItem[];
 }
 
-/** Splits questions into sections, one per pattern, in roadmap order. Empty patterns are left out. */
-export function groupByPattern(questions: readonly QuestionItem[], modules: readonly Module[]): PatternGroup[] {
+/** Splits questions into sections, one per pattern, in roadmap order. Empty patterns are left out unless `includeEmpty`. */
+export function groupByPattern(questions: readonly QuestionItem[], modules: readonly Module[], includeEmpty = false): PatternGroup[] {
   const known = new Set(modules.map((m) => m.id));
   const groups: PatternGroup[] = [...modules]
     .sort((a, b) => a.order - b.order)
@@ -80,5 +80,9 @@ export function groupByPattern(questions: readonly QuestionItem[], modules: read
     }));
   const orphans = questions.filter((q) => !known.has(q.moduleId));
   if (orphans.length) groups.push({ title: "Other", questions: orphans });
-  return groups.filter((g) => g.questions.length > 0);
+  return includeEmpty ? groups : groups.filter((g) => g.questions.length > 0);
+}
+
+export function hasActiveFilters(filters: QuestionFilters): boolean {
+  return filters.search !== "" || filters.moduleId !== "" || filters.difficulty !== "" || filters.bookmarkedOnly || filters.status !== "";
 }

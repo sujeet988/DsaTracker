@@ -41,6 +41,9 @@ describe("groupByPattern()", () => {
     expect(groups.map((g) => g.title)).toEqual(["First", "Second", "Other"]);
     expect(groups[0].questions.map((x) => x.id)).toEqual(["1"]);
   });
+  it("can include empty patterns", () => {
+    expect(groupByPattern(questions, modules, true).map((g) => g.title)).toContain("Empty");
+  });
   it("puts questions with an unknown pattern under Other", () => {
     const groups = groupByPattern(questions, modules);
     expect(groups.at(-1)).toMatchObject({ title: "Other" });
