@@ -99,7 +99,7 @@ body {
 .sidebar-fixed {
   position: fixed;
   inset: 0 auto 0 0;
-  overflow-y: auto;
+  overflow: hidden; /* only the middle list (.sidebar-scroll) scrolls */
   z-index: 1030;
 }
 .sidebar .nav-link {
@@ -763,4 +763,28 @@ body {
 }
 .app-shell[data-sidebar="collapsed"] .sidebar-fixed .nav-link.active::before {
   left: -6px;
+}
+
+/* The sidebar's middle list scrolls; the logo, progress card and user card stay put. */
+.sidebar-scroll {
+  min-height: 0; /* lets a flex child shrink so it can scroll instead of the whole sidebar */
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.3);
+  border-radius: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* Icon-only mode: no bar at all, but it still scrolls. */
+.app-shell[data-sidebar="collapsed"] .sidebar-fixed .sidebar-scroll {
+  scrollbar-width: none;
+}
+.app-shell[data-sidebar="collapsed"] .sidebar-fixed .sidebar-scroll::-webkit-scrollbar {
+  display: none;
 }

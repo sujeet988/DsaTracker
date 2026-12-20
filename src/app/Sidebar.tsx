@@ -59,7 +59,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <SidebarSearch onNavigate={onNavigate} />
       </div>
 
-      <div className="flex-grow-1 overflow-auto pb-2">
+      <div className="sidebar-scroll flex-grow-1 overflow-auto pb-2">
         <SectionLabel>{marketing.sidebar.title}</SectionLabel>
         <nav aria-label="Main" className="px-2">
           <ul className="nav flex-column gap-1">
