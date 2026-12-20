@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { marketing } from "@/config/marketing";
 import { roadmapProgress } from "@/core/stats";
+import { useUi } from "@/core/ui";
 import { useLearningData } from "@/core/useLearningData";
 
 /** The DSA course in the sidebar: a collapsible list of patterns with solved counts. */
 export function CourseTree({ onNavigate }: { onNavigate?: () => void }) {
   const [open, setOpen] = useState(true);
+  const { sidebarCollapsed, toggleSidebar } = useUi();
   const { questions, modules, progressMap } = useLearningData();
   const location = useLocation();
   const activePattern = new URLSearchParams(location.search).get("pattern");
@@ -17,14 +19,14 @@ export function CourseTree({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div>
-      <button type="button" className="nav-link tree-toggle w-100" aria-expanded={open} aria-controls="course-tree" onClick={() => setOpen(!open)}>
+      <button type="button" className="nav-link tree-toggle w-100" aria-expanded={open} aria-controls="course-tree" onClick={() => (sidebarCollapsed ? toggleSidebar() : setOpen(!open))}>
         <span className="icon-tile tone-sky"><i className="bi bi-braces" aria-hidden="true" /></span>
-        <span className="flex-grow-1 text-start">{marketing.sidebar.courseTreeTitle}</span>
-        <span className="small">{solved}/{total}</span>
-        <i className={`bi bi-chevron-${open ? "up" : "down"} small`} aria-hidden="true" />
+        <span className="flex-grow-1 text-start nav-label">{marketing.sidebar.courseTreeTitle}</span>
+        <span className="small hide-collapsed">{solved}/{total}</span>
+        <i className={`bi bi-chevron-${open ? "up" : "down"} small hide-collapsed`} aria-hidden="true" />
       </button>
       {open && (
-        <ul id="course-tree" className="list-unstyled tree-list">
+        <ul id="course-tree" className="list-unstyled tree-list hide-collapsed">
           {steps.map((s) => {
             const active = onQuestions && activePattern === s.module.id;
             return (

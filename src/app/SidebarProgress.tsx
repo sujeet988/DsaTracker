@@ -12,7 +12,7 @@ export function SidebarProgress({ onNavigate }: { onNavigate?: () => void }) {
   const percent = total ? Math.round((solved / total) * 100) : 0;
 
   return (
-    <Link to="/app/questions" onClick={onNavigate} className="progress-card d-block text-decoration-none mx-3 mb-3" aria-label={`Your progress: ${solved} of ${total} solved, ${streak} day streak`}>
+    <Link to="/app/questions" onClick={onNavigate} className="progress-card hide-collapsed d-block text-decoration-none mx-3 mb-3" aria-label={`Your progress: ${solved} of ${total} solved, ${streak} day streak`}>
       <div className="d-flex align-items-baseline justify-content-between mb-2">
         <span className="small fw-semibold text-white">Your progress</span>
         <span className="small" style={{ color: "#5eead4" }}>{percent}%</span>

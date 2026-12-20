@@ -16,7 +16,7 @@ import { SidebarProgress } from "./SidebarProgress";
 import { SidebarSearch } from "./SidebarSearch";
 
 function SectionLabel({ children }: { children: string }) {
-  return <div className="sidebar-label px-3 pt-3 pb-1">{children}</div>;
+  return <div className="sidebar-label hide-collapsed px-3 pt-3 pb-1">{children}</div>;
 }
 
 /** Sidebar content, shared by the fixed desktop sidebar and the mobile Offcanvas drawer. */
@@ -38,7 +38,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <ThemeToggle className="text-white-50 d-md-none" />
       </div>
 
-      <div className="px-3 pb-2">
+      <div className="px-3 pb-2 hide-collapsed">
         <Dropdown>
           <Dropdown.Toggle className="subject-switch w-100 text-start d-flex align-items-center justify-content-between" id="subject-switch">
             <span>
@@ -55,7 +55,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </Dropdown>
       </div>
 
-      <div className="px-3 pb-1">
+      <div className="px-3 pb-1 hide-collapsed">
         <SidebarSearch onNavigate={onNavigate} />
       </div>
 
@@ -69,13 +69,13 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                   // TODO(extension): in-browser code editor
                   <span className="nav-link disabled" aria-disabled="true">
                     <span className={`icon-tile tone-${item.tone}`}><i className={`bi bi-${item.icon}`} aria-hidden="true" /></span>
-                    {item.label}
-                    <span className="badge rounded-pill text-bg-secondary ms-auto">Soon</span>
+                    <span className="nav-label">{item.label}</span>
+                    <span className="badge rounded-pill text-bg-secondary ms-auto hide-collapsed">Soon</span>
                   </span>
                 ) : (
                   <NavLink to={item.to} end={item.end} className="nav-link" onClick={onNavigate}>
                     <span className={`icon-tile tone-${item.tone}`}><i className={`bi bi-${item.icon}`} aria-hidden="true" /></span>
-                    {item.label}
+                    <span className="nav-label">{item.label}</span>
                   </NavLink>
                 )}
               </li>
@@ -93,7 +93,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <SidebarProgress onNavigate={onNavigate} />
 
       {showUpgrade && (
-        <div className="px-3 pb-3">
+        <div className="px-3 pb-3 hide-collapsed">
           <div className="rounded-3 p-3" style={{ background: "#1e293b" }}>
             <div className="text-white fw-semibold small mb-1">{marketing.upgradeBanner.title}</div>
             <div className="small mb-2" style={{ color: "#cbd5e1" }}>{marketing.upgradeBanner.text}</div>
@@ -107,14 +107,14 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       {user && (
         <Link to="/app/profile" onClick={onNavigate} className="user-row d-flex align-items-center gap-2 px-3 py-3 text-decoration-none" aria-label={`Profile: ${user.name}`}>
           <Avatar user={user} />
-          <span className="flex-grow-1 text-truncate">
+          <span className="flex-grow-1 text-truncate hide-collapsed">
             <span className="d-block fw-semibold text-truncate">{user.name}</span>
             <span className="d-block small text-truncate" style={{ color: "#cbd5e1" }}>
               {viewer?.plan.name ?? "…"}
               {user.role === "admin" && " · Admin"}
             </span>
           </span>
-          <i className="bi bi-chevron-right small" aria-hidden="true" />
+          <i className="bi bi-chevron-right small hide-collapsed" aria-hidden="true" />
         </Link>
       )}
     </div>

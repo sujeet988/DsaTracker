@@ -33,7 +33,7 @@ export function Logo({ wordmark = true, className = "", size = 28 }: Props) {
         </g>
         <circle cx="23" cy="23" r="2.2" fill="#5eead4" />
       </svg>
-      {wordmark && <span style={{ fontSize: "1.1rem", letterSpacing: "-0.01em" }}>{appConfig.name}</span>}
+      {wordmark && <span className="logo-wordmark" style={{ fontSize: "1.1rem", letterSpacing: "-0.01em" }}>{appConfig.name}</span>}
     </span>
   );
 }

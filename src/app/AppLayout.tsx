@@ -15,11 +15,11 @@ const BOTTOM_TABS = NAV_ITEMS.filter((item) => item.bottomTab);
 
 export function AppLayout() {
   const user = useAuth((s) => s.user);
-  const { drawerOpen, setDrawer } = useUi();
+  const { drawerOpen, setDrawer, sidebarCollapsed, toggleSidebar } = useUi();
   const close = () => setDrawer(false);
 
   return (
-    <>
+    <div className="app-shell" data-sidebar={sidebarCollapsed ? "collapsed" : "expanded"}>
       <a href="#main" className="skip-link btn btn-primary">
         Skip to content
       </a>
@@ -28,6 +28,16 @@ export function AppLayout() {
       <aside className="sidebar sidebar-fixed d-none d-md-block" aria-label="Sidebar">
         <SidebarContent />
       </aside>
+
+      <button
+        type="button"
+        className="sidebar-toggle d-none d-md-flex"
+        onClick={toggleSidebar}
+        aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+        aria-expanded={!sidebarCollapsed}
+      >
+        <i className={`bi bi-chevron-${sidebarCollapsed ? "right" : "left"}`} aria-hidden="true" />
+      </button>
 
       {/* Mobile top bar */}
       <header className="topbar d-flex d-md-none align-items-center justify-content-between px-1">
@@ -51,7 +61,10 @@ export function AppLayout() {
 
       <div className="app-main">
         {/* Desktop top bar: your stats and account at the top right */}
-        <header className="topbar-desktop d-none d-md-flex align-items-center justify-content-end gap-2 px-4">
+        <header className="topbar-desktop d-none d-md-flex align-items-center gap-2 px-4">
+          <button type="button" className="btn btn-icon me-auto" onClick={toggleSidebar} aria-label="Toggle sidebar" aria-expanded={!sidebarCollapsed}>
+            <i className="bi bi-list fs-4" aria-hidden="true" />
+          </button>
           <TopbarStats />
           <ThemeToggle />
           <UserMenu />
@@ -72,6 +85,6 @@ export function AppLayout() {
           </NavLink>
         ))}
       </nav>
-    </>
+    </div>
   );
 }
